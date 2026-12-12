@@ -1,5 +1,5 @@
 import { Link, useNavigate } from '@tanstack/react-router'
-import { Loader2 } from 'lucide-react'
+import { Loader2, Sparkles } from 'lucide-react'
 import { useMutation } from '@tanstack/react-query'
 import { register } from '#/features/auth/api'
 import { setAuthToken } from '#/lib/auth'
@@ -85,7 +85,18 @@ export function RegisterPage() {
         </button>
       </form>
 
-      <p className="mt-7 text-center text-[13px] text-muted-foreground">
+      <div className="mt-4">
+        <Link
+          to="/demo"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-border/60 bg-muted/25 py-2.5 text-[13px] font-medium text-foreground transition-colors hover:bg-muted/55"
+        >
+          <Sparkles className="h-3.5 w-3.5 text-muted-foreground" />
+          Try offline demo
+          <span className="text-[11px] font-normal text-muted-foreground">· no API key</span>
+        </Link>
+      </div>
+
+      <p className="mt-6 text-center text-[13px] text-muted-foreground">
         Already have an account?{' '}
         <Link to="/login" className="font-medium text-foreground transition-colors hover:underline">
           Sign in

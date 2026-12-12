@@ -74,4 +74,11 @@ describe('LoginPage', () => {
     expect(window.localStorage.getItem('auth_token')).toBeNull()
     expect(navigate).not.toHaveBeenCalled()
   })
+
+  it('exposes a zero-key offline demo entry point linking to /demo', () => {
+    renderPage()
+
+    const demoLink = screen.getByRole('link', { name: /Try offline demo/i })
+    expect(demoLink).toHaveAttribute('href', '/demo')
+  })
 })

@@ -30,8 +30,20 @@ docker compose up -d --build
 
 Open <http://localhost:8080>, register, and ask a question. That is the whole
 setup: postgres, migrations, the API and the built frontend all come up in one
-command. `JWT_SECRET` and `DEEPSEEK_API_KEY` have no insecure defaults on
-purpose — compose fails with a message telling you which one is missing.
+command. `JWT_SECRET` has no insecure default in compose, and the server fails
+fast at boot without `DEEPSEEK_API_KEY` unless `DEMO_MODE=true` is explicitly
+set.
+
+To try the UI or the full stack without external API keys:
+
+- **Browser-only (`/demo`)** — click **Try offline demo** on `/login` or
+  `/register` (or run `pnpm dev:web` alone). Three curated technical questions
+  stream planned queries, ranked sources, live tokens and `[1]`..`[6]` citations
+  entirely client-side, including mid-stream cancellation.
+- **Full-stack (`DEMO_MODE=true`)** — set `DEMO_MODE=true` (leaving
+  `DEEPSEEK_API_KEY` and `TAVILY_API_KEY` blank) to wire a deterministic
+  in-process LLM and search provider against real Postgres persistence and SSE
+  streaming.
 
 | Service    | Image                | Notes                                               |
 | ---------- | -------------------- | --------------------------------------------------- |
@@ -44,7 +56,7 @@ purpose — compose fails with a message telling you which one is missing.
 ```bash
 pnpm install
 docker compose up -d postgres          # only the database
-cp server/.env.example server/.env     # then fill in DEEPSEEK_API_KEY and JWT_SECRET
+cp server/.env.example server/.env     # fill in JWT_SECRET + DEEPSEEK_API_KEY (or DEMO_MODE=true)
 pnpm --filter server db:migrate
 pnpm dev:server                        # :3000
 pnpm dev:web                           # :5173 (proxies /api to :3000)
@@ -55,15 +67,16 @@ same frontend build works in both setups.
 
 ## Commands
 
-| Command                                        | Purpose                                        |
-| ---------------------------------------------- | ---------------------------------------------- |
-| `pnpm check`                                   | gate: `fmt:check && lint && typecheck && test` |
-| `pnpm dev:web` / `pnpm dev:server`             | dev servers                                    |
-| `pnpm build`                                   | web production build                           |
-| `pnpm typecheck`                               | official `tsc` across all packages             |
-| `pnpm typecheck:fast`                          | `tsrs` (Rust port of TS7), local feedback only |
-| `pnpm test`                                    | vitest across all packages                     |
-| `pnpm lint` / `lint:fix` / `fmt` / `fmt:check` | oxlint / oxfmt                                 |
+| Command                                        | Purpose                                                              |
+| ---------------------------------------------- | -------------------------------------------------------------------- |
+| `pnpm check`                                   | gate: `fmt:check && lint && typecheck && test`                       |
+| `pnpm eval`                                    | deterministic pipeline evals (planning, ranking, citation integrity) |
+| `pnpm dev:web` / `pnpm dev:server`             | dev servers                                                          |
+| `pnpm build`                                   | web production build                                                 |
+| `pnpm typecheck`                               | official `tsc` across all packages                                   |
+| `pnpm typecheck:fast`                          | `tsrs` (Rust port of TS7), local feedback only                       |
+| `pnpm test`                                    | vitest across all packages                                           |
+| `pnpm lint` / `lint:fix` / `fmt` / `fmt:check` | oxlint / oxfmt                                                       |
 
 `typecheck:fast` is deliberately **not** part of `pnpm check`: it tracks a
 `TS 7.1.0-dev` prerelease, so the required gate stays on the official compiler.
@@ -152,14 +165,15 @@ node dist/index.js`; the migrator reads the committed `drizzle/` folder, so a
 
 `server/.env` (see `server/.env.example`):
 
-| Variable           | Required | Notes                                            |
-| ------------------ | -------- | ------------------------------------------------ |
-| `DATABASE_URL`     | yes      | postgres connection string                       |
-| `DEEPSEEK_API_KEY` | yes      | server fails fast at boot without it             |
-| `DEEPSEEK_MODEL`   | no       | `deepseek-chat` (default) or `deepseek-reasoner` |
-| `TAVILY_API_KEY`   | no       | without it, reports have no sources              |
-| `TAVILY_BASE_URL`  | no       | override for stubs/proxies                       |
-| `WEB_ORIGIN`       | no       | CORS origin, defaults to `http://localhost:5173` |
+| Variable           | Required | Notes                                                            |
+| ------------------ | -------- | ---------------------------------------------------------------- |
+| `DATABASE_URL`     | yes      | postgres connection string                                       |
+| `DEEPSEEK_API_KEY` | yes\*    | server fails fast at boot without it (\*unless `DEMO_MODE=true`) |
+| `DEMO_MODE`        | no       | `true` wires deterministic demo LLM + search when keys are unset |
+| `DEEPSEEK_MODEL`   | no       | `deepseek-chat` (default) or `deepseek-reasoner`                 |
+| `TAVILY_API_KEY`   | no       | without it, reports have no sources (unless `DEMO_MODE=true`)    |
+| `TAVILY_BASE_URL`  | no       | override for stubs/proxies                                       |
+| `WEB_ORIGIN`       | no       | CORS origin, defaults to `http://localhost:5173`                 |
 
 ## Frontend structure
 
@@ -167,10 +181,12 @@ node dist/index.js`; the migrator reads the committed `drizzle/` folder, so a
 web/src/
   routes/                 file-based routes, thin wrappers only
     index.tsx             `/` redirects to /research or /login
+    demo.tsx              `/demo` client-side offline demo wrapper
     _auth/                login, register
     research/route.tsx    two-pane shell: sidebar + detail outlet
     research/$taskId.tsx  detail pane
   features/research/      api, queries, stream client, hook, components
+  features/demo/          curated offline scenarios + router-agnostic demo page
   features/auth/          api, session query, auth pages
   components/ui/          Base UI primitives (button, card, dialog, input, label)
   lib/                    http (ky + ApiError), auth (token), providers, queryClient
@@ -181,11 +197,25 @@ callbacks down, which keeps every component renderable in a test without a
 router. The generated template demos (marketing pages, dashboard/users/settings
 examples) were removed — the repo only contains the research app now.
 
-## Tests
+## Tests & evaluation
 
-`pnpm test` runs vitest in both packages (160 tests at the time of writing).
-Server tests use a **separate `research_agent_test` database** created and
-migrated by `test/global-setup.ts`, so they never touch development data.
+`pnpm test` runs vitest in both packages. Server tests use a **separate
+`research_agent_test` database** created and migrated by `test/global-setup.ts`,
+so they never touch development data.
+
+`pnpm eval` runs 15 deterministic pipeline cases (`server/src/eval/`) with no
+database or external network access, checking three invariants and exiting
+non-zero on any regression:
+
+- **query planning** — acronym expansion (`RSC` → `React Server Components`),
+  Markdown code-fence stripping, deduplication, `1..3` count bounds, and
+  fallback to the raw question on malformed planner output
+- **retrieval ranking** — `SEARCH_MIN_SCORE` filtering, canonical URL
+  deduplication keeping max score, and ranking authoritative technical hits
+  ahead of homonym noise
+- **citation grounding** — `[n]` range validation against `sources.length`, the
+  zero-source no-citation rule, and identical extraction across arbitrary SSE
+  token chunk splits (ignoring code spans and `[n](url)` links)
 
 ## Known gaps
 

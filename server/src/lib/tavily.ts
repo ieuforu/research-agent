@@ -1,8 +1,8 @@
 import 'dotenv/config'
 import { z } from 'zod'
+import { demoSearchWeb, shouldUseDemoSearch } from './demo.js'
 
 const baseUrl = process.env.TAVILY_BASE_URL ?? 'https://api.tavily.com'
-const apiKey = process.env.TAVILY_API_KEY
 
 const searchResponseSchema = z.object({
   results: z
@@ -31,14 +31,23 @@ export interface SearchResult {
  * Search is optional: without a key the research pipeline still produces a
  * report, it just cannot cite sources. Callers must check this before searching.
  */
-export function isSearchConfigured(): boolean {
-  return Boolean(apiKey)
+export function isSearchConfigured(env: NodeJS.ProcessEnv = process.env): boolean {
+  if (shouldUseDemoSearch(env)) return true
+
+  return Boolean(env.TAVILY_API_KEY?.trim())
 }
 
 export async function searchWeb(
   query: string,
   options: { maxResults?: number; signal?: AbortSignal } = {},
+  env: NodeJS.ProcessEnv = process.env,
 ): Promise<SearchResult[]> {
+  if (shouldUseDemoSearch(env)) {
+    return demoSearchWeb(query, options)
+  }
+
+  const apiKey = env.TAVILY_API_KEY?.trim()
+
   if (!apiKey) {
     throw new Error('TAVILY_API_KEY is not configured')
   }

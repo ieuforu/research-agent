@@ -1,16 +1,20 @@
 import { and, eq, inArray } from 'drizzle-orm'
-import { z } from 'zod'
 
 import { ai, model } from '../lib/ai.js'
 import { db } from '../db/index.js'
 import { researchTasks } from '../db/schema.js'
 import { abortExecution, registerExecution, unregisterExecution } from '../lib/lifecycle.js'
 import { increment } from '../lib/metrics.js'
+import {
+  DEFAULT_MIN_SEARCH_SCORE,
+  MAX_SOURCES,
+  parsePlannedQueries,
+  rankSearchResults,
+} from '../lib/pipeline.js'
 import { isSearchConfigured, searchWeb, type SearchResult } from '../lib/tavily.js'
 import { finish, publish, type ResearchSource } from '../lib/taskEvents.js'
 
 const ACTIVE_STATUSES = ['pending', 'running'] as const
-const MAX_SOURCES = 6
 
 /**
  * Tavily scores relevance in 0..1. Anything below this is noise: a mis-planned
@@ -18,11 +22,7 @@ const MAX_SOURCES = 6
  * results from a better query, so the tail is dropped rather than fed to the
  * model as if it were evidence.
  */
-const MIN_SEARCH_SCORE = Number(process.env.SEARCH_MIN_SCORE ?? 0.2)
-
-const searchPlanSchema = z.object({
-  queries: z.array(z.string()).default([]),
-})
+const MIN_SEARCH_SCORE = Number(process.env.SEARCH_MIN_SCORE ?? DEFAULT_MIN_SEARCH_SCORE)
 
 const BASE_SYSTEM_PROMPT =
   '你是一名严谨的研究助手。请用中文回答用户的研究问题，明确区分事实、推断和不确定信息。'
@@ -72,16 +72,8 @@ async function planSearchQueries(question: string, signal: AbortSignal): Promise
     )
 
     const raw = completion.choices[0]?.message.content ?? ''
-    const parsed = searchPlanSchema.safeParse(JSON.parse(raw))
 
-    if (!parsed.success) return [question]
-
-    const queries = parsed.data.queries
-      .map((query) => query.trim())
-      .filter((query) => query.length > 0)
-      .slice(0, 3)
-
-    return queries.length > 0 ? queries : [question]
+    return parsePlannedQueries(raw, question).queries
   } catch {
     // Planning is best-effort: a malformed plan must not fail the task.
     return [question]
@@ -101,26 +93,18 @@ async function gatherSources(queries: string[], signal: AbortSignal): Promise<Re
     queries.map((query) => searchWeb(query, { maxResults: 5, signal })),
   )
 
-  const bestByUrl = new Map<string, SearchResult>()
+  const batches: SearchResult[][] = []
 
   for (const result of settled) {
-    if (result.status !== 'fulfilled') continue
-
-    for (const item of result.value as SearchResult[]) {
-      if (item.score !== undefined && item.score < MIN_SEARCH_SCORE) continue
-
-      const existing = bestByUrl.get(item.url)
-
-      // The same url can come back from several queries with different scores.
-      if (!existing || (item.score ?? 0) > (existing.score ?? 0)) {
-        bestByUrl.set(item.url, item)
-      }
+    if (result.status === 'fulfilled') {
+      batches.push(result.value)
     }
   }
 
-  return [...bestByUrl.values()]
-    .sort((left, right) => (right.score ?? 0) - (left.score ?? 0))
-    .slice(0, MAX_SOURCES)
+  return rankSearchResults(batches, {
+    minScore: MIN_SEARCH_SCORE,
+    maxSources: MAX_SOURCES,
+  }).map(({ title, url, snippet }) => ({ title, url, snippet }))
 }
 
 function buildMessages(question: string, sources: ResearchSource[], searchAttempted: boolean) {

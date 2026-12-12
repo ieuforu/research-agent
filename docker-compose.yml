@@ -25,10 +25,12 @@ services:
       DATABASE_URL: postgresql://research:research_dev@postgres:5432/research_agent
       PORT: '3000'
       WEB_ORIGIN: http://localhost:8080
-      # Required, no insecure default: `cp .env.example .env` and fill these in.
+      # Required, no insecure default: `cp .env.example .env` and fill this in.
       JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env (see .env.example)}
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
-      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:?set DEEPSEEK_API_KEY in .env (see .env.example)}
+      DEMO_MODE: ${DEMO_MODE:-false}
+      # Required unless DEMO_MODE=true; the server fails fast at boot without it.
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
       DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-chat}
       TAVILY_API_KEY: ${TAVILY_API_KEY:-}
       # When set, GET /api/metrics requires `Authorization: Bearer $METRICS_TOKEN`.

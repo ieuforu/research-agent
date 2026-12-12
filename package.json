@@ -8,6 +8,7 @@
     "typecheck": "pnpm -r --if-present typecheck",
     "typecheck:fast": "pnpm -r --if-present typecheck:fast",
     "test": "pnpm -r --if-present test",
+    "eval": "pnpm --filter server eval",
     "check": "pnpm fmt:check && pnpm lint && pnpm typecheck && pnpm test",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",

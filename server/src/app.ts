@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import cors from '@fastify/cors'
 import Fastify, { type FastifyInstance, type FastifyServerOptions } from 'fastify'
 
+import { isDemoMode } from './lib/demo.js'
 import authPlugin from './plugins/auth.js'
 import { authRoutes } from './routes/auth.js'
 import { metricsRoutes } from './routes/metrics.js'
@@ -81,6 +82,7 @@ export async function buildApp(
     return {
       status: 'ok',
       service: 'research-agent-api',
+      demoMode: isDemoMode(),
     }
   })
 
