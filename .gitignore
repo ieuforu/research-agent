@@ -30,3 +30,6 @@ pnpm-debug.log*
 # NOTE: web/src/routeTree.gen.ts is generated but IS committed on purpose.
 # `tsc` needs it, so a fresh clone must be able to run `pnpm typecheck` and CI
 # without running a dev server or a build first.
+
+# Local evidence evaluation checkpoints
+server/.evidence-runs/

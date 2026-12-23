@@ -19,3 +19,5 @@ coverage
 **/*.test.tsx
 web/src/test
 README.md
+
+**/.evidence-runs
