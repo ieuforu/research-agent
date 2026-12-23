@@ -41,9 +41,7 @@ export function createAiConfig(
       timeout: 120_000,
       maxRetries: 1,
     }),
-    // `deepseek-chat` / `deepseek-reasoner` are the model ids the DeepSeek API
-    // accepts; client-side aliases such as `deepseek-flash` would be rejected.
-    model: env.DEEPSEEK_MODEL?.trim() || 'deepseek-chat',
+    model: env.DEEPSEEK_MODEL?.trim() || 'deepseek-flash',
     demo: false,
   }
 }

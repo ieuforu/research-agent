@@ -31,7 +31,7 @@ services:
       DEMO_MODE: ${DEMO_MODE:-false}
       # Required unless DEMO_MODE=true; the server fails fast at boot without it.
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
-      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-chat}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-flash}
       TAVILY_API_KEY: ${TAVILY_API_KEY:-}
       # When set, GET /api/metrics requires `Authorization: Bearer $METRICS_TOKEN`.
       # Unset means the endpoint answers 404, so it is never exposed by accident.

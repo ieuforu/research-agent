@@ -14,7 +14,8 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check"
+    "fmt:check": "oxfmt --check",
+    "eval:field": "pnpm --filter server eval:field"
   },
   "devDependencies": {
     "oxfmt": "^0.67.0",

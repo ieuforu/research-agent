@@ -45,6 +45,7 @@ jobs:
       - run: pnpm eval
       - run: pnpm eval:evidence
       - run: pnpm eval:evidence --dataset evidence-v2
+      - run: pnpm eval:field
 
   docker:
     name: images build and the stack boots

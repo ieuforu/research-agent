@@ -1,4 +1,5 @@
-import { index, jsonb, pgEnum, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core'
+import type { Trace } from '../agent/research.js'
+import { boolean, index, jsonb, pgEnum, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core'
 
 export const researchStatus = pgEnum('research_status', [
   'pending',
@@ -25,6 +26,8 @@ export const researchTasks = pgTable(
     question: text('question').notNull(),
     status: researchStatus('status').default('pending').notNull(),
     report: text('report'),
+    verified: boolean('verified').notNull().default(false),
+    trace: jsonb('trace').$type<Trace>(),
     sources: jsonb('sources').$type<{ title: string; url: string; snippet?: string }[]>(),
     error: text('error'),
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),

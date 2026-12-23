@@ -1174,3 +1174,18 @@
     gap: 6px;
   }
 }
+@media (max-width: 760px) {
+  .ev:not(.fd) .ev-header nav {
+    gap: 10px;
+  }
+  .ev:not(.fd) .ev-header nav a {
+    font-size: 12px;
+    padding: 0;
+  }
+}
+@media (max-width: 380px) {
+  .ev:not(.fd) .ev-brand {
+    font-size: 0;
+    gap: 0;
+  }
+}

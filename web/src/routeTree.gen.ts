@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteRouteImport } from './routes/_auth/route'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as EvaluationRouteImport } from './routes/evaluation'
+import { Route as FieldRouteImport } from './routes/field'
 import { Route as ResearchRouteRouteImport } from './routes/research/route'
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
 import { Route as AuthRegisterRouteImport } from './routes/_auth/register'
@@ -36,6 +37,11 @@ const DemoRoute = DemoRouteImport.update({
 const EvaluationRoute = EvaluationRouteImport.update({
   id: '/evaluation',
   path: '/evaluation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FieldRoute = FieldRouteImport.update({
+  id: '/field',
+  path: '/field',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResearchRouteRoute = ResearchRouteRouteImport.update({
@@ -69,6 +75,7 @@ export interface FileRoutesByFullPath {
   '/research': typeof ResearchRouteRouteWithChildren
   '/demo': typeof DemoRoute
   '/evaluation': typeof EvaluationRoute
+  '/field': typeof FieldRoute
   '/login': typeof AuthLoginRoute
   '/register': typeof AuthRegisterRoute
   '/research/$taskId': typeof ResearchTaskIdRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/demo': typeof DemoRoute
   '/evaluation': typeof EvaluationRoute
+  '/field': typeof FieldRoute
   '/login': typeof AuthLoginRoute
   '/register': typeof AuthRegisterRoute
   '/research/$taskId': typeof ResearchTaskIdRoute
@@ -90,6 +98,7 @@ export interface FileRoutesById {
   '/research': typeof ResearchRouteRouteWithChildren
   '/demo': typeof DemoRoute
   '/evaluation': typeof EvaluationRoute
+  '/field': typeof FieldRoute
   '/_auth/login': typeof AuthLoginRoute
   '/_auth/register': typeof AuthRegisterRoute
   '/research/$taskId': typeof ResearchTaskIdRoute
@@ -102,6 +111,7 @@ export interface FileRouteTypes {
     | '/research'
     | '/demo'
     | '/evaluation'
+    | '/field'
     | '/login'
     | '/register'
     | '/research/$taskId'
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
     | '/'
     | '/demo'
     | '/evaluation'
+    | '/field'
     | '/login'
     | '/register'
     | '/research/$taskId'
@@ -122,6 +133,7 @@ export interface FileRouteTypes {
     | '/research'
     | '/demo'
     | '/evaluation'
+    | '/field'
     | '/_auth/login'
     | '/_auth/register'
     | '/research/$taskId'
@@ -134,6 +146,7 @@ export interface RootRouteChildren {
   ResearchRouteRoute: typeof ResearchRouteRouteWithChildren
   DemoRoute: typeof DemoRoute
   EvaluationRoute: typeof EvaluationRoute
+  FieldRoute: typeof FieldRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -164,6 +177,13 @@ declare module '@tanstack/react-router' {
       path: '/evaluation'
       fullPath: '/evaluation'
       preLoaderRoute: typeof EvaluationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/field': {
+      id: '/field'
+      path: '/field'
+      fullPath: '/field'
+      preLoaderRoute: typeof FieldRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/research': {
@@ -238,6 +258,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResearchRouteRoute: ResearchRouteRouteWithChildren,
   DemoRoute: DemoRoute,
   EvaluationRoute: EvaluationRoute,
+  FieldRoute: FieldRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

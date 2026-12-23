@@ -13,6 +13,7 @@ import { cancelResearch, executeResearch, findTaskForUser } from '../services/re
 const statusSchema = z.enum(['pending', 'running', 'completed', 'failed', 'cancelled'])
 
 const createResearchSchema = z.object({
+  verified: z.boolean().default(false),
   question: z.string().trim().min(1).max(10_000),
 })
 
@@ -51,6 +52,7 @@ export const researchRoutes: FastifyPluginAsync = async (app) => {
       .values({
         userId: request.user.sub,
         question: parsed.data.question,
+        verified: parsed.data.verified,
       })
       .returning()
 

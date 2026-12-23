@@ -15,6 +15,13 @@
       "when": 1792552295699,
       "tag": "0001_curious_shooting_star",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798009674786,
+      "tag": "0002_research_trace",
+      "breakpoints": true
     }
   ]
 }

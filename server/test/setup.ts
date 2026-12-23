@@ -5,6 +5,6 @@ import { resolveTestUrl } from './database.js'
 // variables that already exist, so an explicit assignment always wins.
 process.env.DATABASE_URL = resolveTestUrl()
 process.env.DEEPSEEK_API_KEY ??= 'test-deepseek-key'
-process.env.DEEPSEEK_MODEL ??= 'deepseek-chat'
+process.env.DEEPSEEK_MODEL ??= 'deepseek-flash'
 process.env.JWT_SECRET ??= 'test-jwt-secret'
 process.env.JWT_EXPIRES_IN ??= '1h'

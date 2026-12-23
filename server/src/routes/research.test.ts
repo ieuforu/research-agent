@@ -101,6 +101,37 @@ describe('authentication', () => {
 })
 
 describe('POST /api/research', () => {
+  it('stores the trace for verified tasks and skips the unverified generator', async () => {
+    vi.stubEnv('DEEPSEEK_API_KEY', 'mock-flash-key')
+    const network = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(async () => Response.json({ results: [] }))
+    try {
+      const response = await app.inject({
+        method: 'POST',
+        url: '/api/research',
+        headers: auth,
+        payload: { question: 'missing evidence', verified: true },
+      })
+      const id = response.json().task.id
+      const task = await waitFor(async () => {
+        const detail = await app.inject({
+          method: 'GET',
+          url: '/api/research/' + id,
+          headers: auth,
+        })
+        return detail.json().task.status === 'completed' ? detail.json().task : undefined
+      })
+      expect(task.trace.stop).toBe('empty')
+      expect(task.report).toContain('未覆盖')
+      expect(network).toHaveBeenCalledTimes(2)
+      expect(model.create).not.toHaveBeenCalled()
+    } finally {
+      network.mockRestore()
+      vi.unstubAllEnvs()
+    }
+  })
+
   it('rejects a missing question', async () => {
     const response = await app.inject({
       method: 'POST',

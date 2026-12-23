@@ -1,3 +1,4 @@
+import { TracePanel } from './TracePanel'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Ban, Compass, FileText, Loader2 } from 'lucide-react'
 import { Button } from '#/components/ui/button.tsx'
@@ -86,7 +87,9 @@ export function ResearchDetailPage({ taskId }: ResearchDetailPageProps) {
           <div className="mt-3 flex items-center gap-3 rounded-xl bg-muted/40 px-3 py-2">
             <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-muted-foreground" />
             <span className="flex-1 text-[12px] text-muted-foreground">
-              {stageLabel(sources.length, stream.text.length)}
+              {task.verified
+                ? '正在检索正文并核验结论'
+                : stageLabel(sources.length, stream.text.length)}
               {stream.text.length > 0 && ` · ${stream.text.length} 字`}
             </span>
             <Button
@@ -122,6 +125,12 @@ export function ResearchDetailPage({ taskId }: ResearchDetailPageProps) {
         </div>
       )}
 
+      {task.trace && report && (
+        <section>
+          <ReportBody text={report} sources={sources} />
+          <TracePanel trace={task.trace} />
+        </section>
+      )}
       {sources.length > 0 && (
         <section>
           <h2 className="flex items-center gap-1.5 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
@@ -144,8 +153,10 @@ export function ResearchDetailPage({ taskId }: ResearchDetailPageProps) {
                   <span className="text-[10px] font-mono text-muted-foreground/50">
                     {index + 1}
                   </span>
-                  <span className="flex-1 font-medium">{source.title || source.url}</span>
-                  <span className="shrink-0 text-[10px] text-muted-foreground/50">
+                  <span className="min-w-0 break-all flex-1 font-medium">
+                    {source.title || source.url}
+                  </span>
+                  <span className="max-w-[40%] truncate text-[10px] text-muted-foreground/50">
                     {hostOf(source.url)}
                   </span>
                 </a>
@@ -160,7 +171,7 @@ export function ResearchDetailPage({ taskId }: ResearchDetailPageProps) {
         </section>
       )}
 
-      {report ? (
+      {report && !task.trace ? (
         <section>
           <h2 className="flex items-center gap-1.5 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
             <FileText className="h-3 w-3" />
@@ -175,7 +186,7 @@ export function ResearchDetailPage({ taskId }: ResearchDetailPageProps) {
           <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border/50 py-16">
             <Loader2 className="h-4 w-4 animate-spin text-muted-foreground/40" />
             <p className="mt-3 text-[12px] text-muted-foreground/60">
-              {stageLabel(sources.length, 0)}…
+              {task.verified ? '正在检索正文并核验结论' : stageLabel(sources.length, 0)}…
             </p>
           </div>
         )

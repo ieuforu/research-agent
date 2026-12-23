@@ -29,6 +29,12 @@ export function AuthLayout() {
           <Link to="/evaluation" className="text-sm text-muted-foreground hover:text-foreground">
             查看证据评测实验室 →
           </Link>
+          <Link
+            to="/field"
+            className="block mt-3 text-sm text-muted-foreground hover:text-foreground"
+          >
+            对比研究质量 →
+          </Link>
         </div>
       </div>
     </div>

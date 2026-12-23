@@ -30,8 +30,13 @@ export async function fetchResearchTask(id: string): Promise<ResearchTask> {
   return data.task
 }
 
-export async function createResearch(question: string): Promise<ResearchTaskSummary> {
-  const data = await apiPost<{ task: ResearchTaskSummary }>('research', { json: { question } })
+export async function createResearch(
+  question: string,
+  verified = false,
+): Promise<ResearchTaskSummary> {
+  const data = await apiPost<{ task: ResearchTaskSummary }>('research', {
+    json: verified ? { question, verified } : { question },
+  })
 
   if (!data?.task) throw new Error('Failed to create research task')
 

@@ -13,10 +13,11 @@ interface NewResearchFormProps {
 
 export function NewResearchForm({ onCreated }: NewResearchFormProps) {
   const [question, setQuestion] = useState('')
+  const [verified, setVerified] = useState(false)
   const queryClient = useQueryClient()
 
   const mutation = useMutation({
-    mutationFn: createResearch,
+    mutationFn: (value: string) => createResearch(value, verified),
     onSuccess: (task) => {
       setQuestion('')
       void queryClient.invalidateQueries({ queryKey: researchQueries.all() })
@@ -58,6 +59,22 @@ export function NewResearchForm({ onCreated }: NewResearchFormProps) {
         className="w-full resize-none bg-transparent px-1 py-1 text-[13px] leading-relaxed outline-none placeholder:text-muted-foreground/50"
       />
 
+      <label className="flex min-h-9 items-center gap-2 border-t border-border/50 px-1 text-xs cursor-pointer">
+        <input
+          type="checkbox"
+          className="size-4 accent-blue-600"
+          checked={verified}
+          disabled={mutation.isPending}
+          onChange={(e) => setVerified(e.target.checked)}
+        />
+        正文核验{' '}
+        <span className="ml-auto text-[11px] text-muted-foreground">Flash · 最多 2 轮</span>
+      </label>
+      {verified && (
+        <p className="text-[11px] text-muted-foreground px-1">
+          含联网搜索，单次预估上限 ¥0.08。仅输出通过核验的结论。
+        </p>
+      )}
       <div className="mt-2 flex items-center justify-between gap-2">
         <p className="truncate text-[11px] text-muted-foreground/60">
           {mutation.isError

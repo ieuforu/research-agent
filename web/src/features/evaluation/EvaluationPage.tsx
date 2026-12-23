@@ -442,6 +442,7 @@ export function EvaluationPage({ home }: { home?: string }) {
               <FlaskConical size={16} />
               评测实验室
             </a>
+            {home && <a href="/field">研究质量</a>}
           </nav>
           <button className="ev-help" onClick={() => setDialog('method')} aria-label="评测说明">
             <CircleHelp size={17} />

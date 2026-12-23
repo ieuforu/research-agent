@@ -2,14 +2,15 @@
 
 [![ci](https://github.com/ieuforu/research-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/ieuforu/research-agent/actions/workflows/ci.yml)
 
-Research Agent searches the web and streams a cited report. Its evaluation
-dashboard lets you inspect whether a citation actually supports a claim.
+Research Agent turns technical questions into cited reports. Choose a quick
+streaming answer or inspect the evidence behind each claim with DeepSeek Flash.
 
-**Latest experiment** · Reviewing only the claims that Flash initially
-accepted scored **43/45** on 45 new scenarios. Full review scored 41/45 and
-direct verification scored 40/45. [See the experiment and its limitations](#experiment-03--selective-verification).
+**Experiments 04–06** · On 12 technical questions, the snippet baseline
+covered **15 of 24** requested facts. Page evidence and selective review
+covered **20**. One extra search where needed raised coverage to **21**.
+[Inspect the costs, two misses and one unanswered target](#experiment-06--twelve-technical-questions).
 
-<img src="docs/preview.png" alt="Evidence dashboard showing five verification strategies and the five verdicts changed by selective review" width="960" />
+<img src="docs/preview.png" alt="Research quality comparison with coverage, time, cost and the PostgreSQL follow-up" width="960" />
 
 ### Explore the results without a key
 
@@ -18,13 +19,18 @@ pnpm install --frozen-lockfile
 pnpm dev:web
 ```
 
-Open <http://localhost:5173/evaluation>. Switch between the original and new
+Open <http://localhost:5173/field> to compare answers, inspect the evidence
+and see which questions benefited from a second search. No API calls are made.
+
+At <http://localhost:5173/evaluation>, switch between the original and new
 datasets, compare verification strategies and open a row to inspect the evidence,
 model explanations and cost. The dashboard uses saved responses and never
 starts a paid run. For the research workbench, try <http://localhost:5173/demo>.
 
 <details>
-<summary>Research workbench preview</summary>
+<summary>Verification dashboard and workbench previews</summary>
+
+<img src="docs/evidence.png" alt="Five verification strategies on the labeled evidence set" width="880" />
 
 <img src="docs/workbench.png" alt="A research question, six ranked sources and a report with linked citations" width="880" />
 
@@ -38,7 +44,7 @@ starts a paid run. For the research workbench, try <http://localhost:5173/demo>.
 | Frontend     | React 19, Vite 8, TanStack Router + Query, jotai, Base UI, Tailwind 4 |
 | Backend      | Fastify 5, Drizzle ORM, zod, Node ESM                                 |
 | Data         | PostgreSQL 17 (docker compose)                                        |
-| LLM / search | DeepSeek (`openai` SDK, OpenAI-compatible) + Tavily (optional)        |
+| LLM / search | DeepSeek Flash and Search, optional Tavily for streaming reports      |
 | Tooling      | oxlint, oxfmt, TypeScript 7 native (`tsc`), `tsrs` as a fast checker  |
 
 ## Quick start — Docker (recommended)
@@ -60,7 +66,7 @@ To try the UI or the full stack without external API keys:
   `/register` (or run `pnpm dev:web` alone). Three curated technical questions
   stream planned queries, ranked sources, live tokens and `[1]`..`[6]` citations
   entirely client-side, including mid-stream cancellation.
-- **Full-stack (`DEMO_MODE=true`)** — set `DEMO_MODE=true` (leaving
+- **Full-stack streaming mode (`DEMO_MODE=true`)** — set `DEMO_MODE=true` (leaving
   `DEEPSEEK_API_KEY` and `TAVILY_API_KEY` blank) to wire a deterministic
   in-process LLM and search provider against real Postgres persistence and SSE
   streaming.
@@ -92,6 +98,7 @@ same frontend build works in both setups.
 | `pnpm check`                                   | gate: `fmt:check && lint && typecheck && test`                       |
 | `pnpm eval`                                    | deterministic pipeline evals (planning, ranking, citation integrity) |
 | `pnpm eval:evidence`                           | Experiment 01: offline claim verification on 45 labeled examples     |
+| `pnpm eval:field`                              | Experiments 04–06, offline results and audit checks                  |
 | `pnpm dev:web` / `pnpm dev:server`             | dev servers                                                          |
 | `pnpm build`                                   | web production build                                                 |
 | `pnpm typecheck`                               | official `tsc` across all packages                                   |
@@ -104,14 +111,14 @@ same frontend build works in both setups.
 
 ## API
 
-| Endpoint                        | Behaviour                                                                 |
-| ------------------------------- | ------------------------------------------------------------------------- |
-| `POST /api/research`            | `{question}` → `202` + task (executes in the background)                  |
-| `GET /api/research`             | keyset paginated: `?limit=1..100&cursor=&status=` → `{tasks, nextCursor}` |
-| `GET /api/research/:id`         | full task including `report` and `sources`                                |
-| `POST /api/research/:id/cancel` | `200` cancelled, `409` if already terminal, `404` unknown                 |
-| `GET /api/research/:id/stream`  | SSE: `status`, `sources`, `token`, `done`, `error`                        |
-| `GET /api/health`               | liveness                                                                  |
+| Endpoint                        | Behaviour                                                                    |
+| ------------------------------- | ---------------------------------------------------------------------------- |
+| `POST /api/research`            | `{question, verified?: boolean}` → `202` + task (executes in the background) |
+| `GET /api/research`             | keyset paginated: `?limit=1..100&cursor=&status=` → `{tasks, nextCursor}`    |
+| `GET /api/research/:id`         | full task including `report`, `sources` and optional `trace`                 |
+| `POST /api/research/:id/cancel` | `200` cancelled, `409` if already terminal, `404` unknown                    |
+| `GET /api/research/:id/stream`  | SSE: `status`, `sources`, `token`, `done`, `error`                           |
+| `GET /api/health`               | liveness                                                                     |
 
 ## Design notes worth knowing before changing things
 
@@ -134,7 +141,7 @@ same frontend build works in both setups.
 - **Query-string tokens are only accepted on `/stream`,** because `EventSource`
   cannot set headers. Query strings leak into access logs and `Referer`, so the
   backend rejects `?token=` everywhere else.
-- **Retrieval is ranked, not first-come.** Every planned query runs, then the
+- **Streaming mode ranks results.** Every planned query runs, then the
   union is de-duplicated by url (keeping the best score), filtered below
   `SEARCH_MIN_SCORE` (default `0.2`) and sorted by relevance. Collecting per
   query instead let one badly planned query fill the whole citation list — a
@@ -143,7 +150,7 @@ same frontend build works in both setups.
 - **The planner is told to spell acronyms out.** Ambiguous short names were the
   root cause of that noise, so the planning prompt now requires self-contained
   queries ("React Server Components", not "RSC").
-- **Search degrades gracefully.** Without `TAVILY_API_KEY` the pipeline still
+- **Streaming mode allows search-free answers.** Without `TAVILY_API_KEY` the pipeline still
   writes a report, it just cannot cite sources — the prompt switches to
   forbidding citations instead of inventing them.
 - **SSE clients must close on terminal events.** `EventSource` reconnects on its
@@ -186,15 +193,15 @@ node dist/index.js`; the migrator reads the committed `drizzle/` folder, so a
 
 `server/.env` (see `server/.env.example`):
 
-| Variable           | Required | Notes                                                            |
-| ------------------ | -------- | ---------------------------------------------------------------- |
-| `DATABASE_URL`     | yes      | postgres connection string                                       |
-| `DEEPSEEK_API_KEY` | yes\*    | server fails fast at boot without it (\*unless `DEMO_MODE=true`) |
-| `DEMO_MODE`        | no       | `true` wires deterministic demo LLM + search when keys are unset |
-| `DEEPSEEK_MODEL`   | no       | `deepseek-chat` (default) or `deepseek-reasoner`                 |
-| `TAVILY_API_KEY`   | no       | without it, reports have no sources (unless `DEMO_MODE=true`)    |
-| `TAVILY_BASE_URL`  | no       | override for stubs/proxies                                       |
-| `WEB_ORIGIN`       | no       | CORS origin, defaults to `http://localhost:5173`                 |
+| Variable           | Required | Notes                                                               |
+| ------------------ | -------- | ------------------------------------------------------------------- |
+| `DATABASE_URL`     | yes      | postgres connection string                                          |
+| `DEEPSEEK_API_KEY` | yes\*    | server fails fast at boot without it (\*unless `DEMO_MODE=true`)    |
+| `DEMO_MODE`        | no       | `true` wires deterministic demo LLM + search when keys are unset    |
+| `DEEPSEEK_MODEL`   | no       | Streaming default `deepseek-flash`. Verified tasks always use Flash |
+| `TAVILY_API_KEY`   | no       | Optional streaming search. Verified tasks use DeepSeek Search.      |
+| `TAVILY_BASE_URL`  | no       | override for stubs/proxies                                          |
+| `WEB_ORIGIN`       | no       | CORS origin, defaults to `http://localhost:5173`                    |
 
 ## Frontend structure
 
@@ -373,6 +380,102 @@ Select **V2 → V4** or **V2 → V3** to see which judgments changed. **导入�
 reads a full paired JSON export for either dataset in browser memory. Reload
 to restore the bundled results. CSV export supports all rows or the current
 filter. The page never reads the private checkpoint directory.
+
+### Experiment 04 — From page text to evidence
+
+In the signed-in workbench, enable **正文核验** before starting a task.
+The API equivalent is `{"question":"…","verified":true}`. Apply migration
+`0002_research_trace` first. A real DeepSeek key is required for this mode.
+The standard streaming path remains the default.
+
+[DeepSeek Search](https://api-docs.deepseek.com/zh-cn/guides/search/) returns
+up to four results with `need_content` enabled. The server scans the supplied
+page bodies locally. The provider may truncate or omit a body. Empty bodies
+never fall back to snippets. Per page, the two best matching 410-character
+windows (100-character overlap) go to Flash. Each proposed claim points to
+one window. The server resolves the reference and rejects unknown IDs.
+
+Flash judges claims in a batch. Only initial support triggers critique and a
+second judgment. The server assembles the report from accepted claims and
+their source numbers. No final rewrite can introduce unchecked text. Open
+each claim to review its passage, challenge, decision and source. The task
+stores the trace and selected text, without the entire page. SSE delivers
+the checked report in the terminal event.
+
+### Experiment 05 — Search again or stop
+
+Missing coverage, rejected claims or empty results can trigger one more
+search. The second pass sees accepted claims and searches for the gap.
+Repeated queries stop the loop. Unresolved gaps remain visible, including
+when every claim was withheld.
+
+A verified task permits **two searches, eight Flash requests, 150 seconds**
+and an estimated **¥0.08** at peak rates. Thinking and automatic retries are
+off. Each request reserves its estimated cost before sending. These are
+per-task limits, with no account-wide quota. Cancellation aborts pending
+requests. The provider may still charge for work already started.
+
+### Experiment 06 — Twelve technical questions
+
+[Questions and scoring targets](server/src/eval/field/questions.ts) ·
+[Audited snapshot](web/src/features/field/snapshot.json) ·
+[Interactive comparison](http://localhost:5173/field)
+
+On 2026-12-23, each question used a project-domain search. All three
+strategies share the first response. The baseline uses the existing report
+prompt and up to 500 characters per result. Fixing retrieval removes the
+Tavily planner and ranking from this comparison. The single round is the
+first pass of the same loop. This isolates the incremental value of a second
+search. The first comparison changes both evidence selection and verification.
+
+| Strategy                         | Supported / 24 | Supported / answered | Both targets | Mean time | Peak estimate |
+| -------------------------------- | -------------: | -------------------: | -----------: | --------: | ------------: |
+| Snippet report                   |             15 |                15/15 |         6/12 |    3.41 s |      ¥0.10352 |
+| Page evidence + selective review |             20 |                20/22 |         9/12 |    4.10 s |      ¥0.14735 |
+| Same review + gap search         |             21 |                21/23 |        10/12 |    4.63 s |      ¥0.16703 |
+
+Each question has two predefined targets. A separate, non-blind Codex
+review checked the answers against the supplied evidence and source identity.
+Direct deductions count. In each two-character score, `1` means supported,
+`0` omitted and `x` wrong source. Repetitions count once. This measures
+coverage of requested facts, not every incidental statement. The sample is
+small, multilingual, and restricted to technical docs. No contradiction
+recall can be inferred from it. Experiments 01–03 test labeled contradictions.
+
+- Two questions triggered a second search. PostgreSQL gained one supported
+  target. Python still lacked the version introducing `strict`.
+- Go exposed a source-identity failure. Both claims passed verification
+  against a third-party module on pkg.go.dev. Neither received credit.
+- **Follow-up, outside the table.** The workbench now includes source titles
+  and URLs in both extraction and verification. On the same first search,
+  Python recovered the version. Metadata alone still failed on Go, so the
+  workbench also excludes third-party module paths for unqualified Go API
+  questions. With that guard, neither search found matching evidence and
+  the report abstained. This heuristic can miss intended third-party packages.
+  Specify the full import path when asking about one. The updated behavior
+  has only been rechecked on these two questions.
+
+Times sum upstream request durations per question. Costs use
+[DeepSeek peak pricing](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
+including ¥0.005 per search. Each row prices an independent run. Reusing
+requests reduced the experiment to 68 Flash calls and 14 searches
+(**¥0.21055**). Including the two targeted checks and the Go guard retest,
+the total was 76 Flash calls and 15 searches (**¥0.23424** estimated).
+
+```bash
+pnpm eval:field                    # offline, validate the snapshot and recompute totals
+pnpm eval:field --live             # paid on cache misses, original 12-question protocol
+pnpm eval:field --replay           # local checkpoints only, fails if missing
+pnpm eval:field --live --followup  # paid, current Go and Python paths, reuses first searches
+pnpm eval:field --replay --followup
+```
+
+The original run reserves at most ¥0.50 per invocation. The separate
+follow-up reserves at most ¥0.16. The runner caches requests and responses
+under ignored `server/.evidence-runs/field*` directories for local replay.
+Keep them private. Changed inputs fail closed. Back up and move the directories
+before a fresh run. New web results require a new review. The dashboard
+only scores its frozen answers and ships shortened excerpts.
 
 ## Known gaps
 
