@@ -2,13 +2,33 @@
 
 [![ci](https://github.com/ieuforu/research-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/ieuforu/research-agent/actions/workflows/ci.yml)
 
-A small research workbench: submit a question, the backend plans search queries,
-retrieves sources, and streams a cited report back to the browser.
+Research Agent searches the web and streams a cited report. Its evaluation
+dashboard lets you inspect whether a citation actually supports a claim.
 
-<img src="docs/preview.png" alt="A question about 2026 EV purchase-tax changes in the sidebar, six retrieved sources (including a government site) with relevance-ranked snippets, and a report whose superscript numbers link back to those sources" width="880" />
+**Latest experiment** · Reviewing only the claims that Flash initially
+accepted scored **43/45** on 45 new scenarios. Full review scored 41/45 and
+direct verification scored 40/45. [See the experiment and its limitations](#experiment-03--selective-verification).
 
-Built primarily as a **learning vehicle for the stack** (pnpm monorepo, TanStack
-Router/Query, Fastify 5, Drizzle, Postgres, SSE streaming), not as a product.
+<img src="docs/preview.png" alt="Evidence dashboard showing five verification strategies and the five verdicts changed by selective review" width="960" />
+
+### Explore the results without a key
+
+```bash
+pnpm install --frozen-lockfile
+pnpm dev:web
+```
+
+Open <http://localhost:5173/evaluation>. Switch between the original and new
+datasets, compare verification strategies and open a row to inspect the evidence,
+model explanations and cost. The dashboard uses saved responses and never
+starts a paid run. For the research workbench, try <http://localhost:5173/demo>.
+
+<details>
+<summary>Research workbench preview</summary>
+
+<img src="docs/workbench.png" alt="A research question, six ranked sources and a report with linked citations" width="880" />
+
+</details>
 
 ## Stack
 
@@ -71,6 +91,7 @@ same frontend build works in both setups.
 | ---------------------------------------------- | -------------------------------------------------------------------- |
 | `pnpm check`                                   | gate: `fmt:check && lint && typecheck && test`                       |
 | `pnpm eval`                                    | deterministic pipeline evals (planning, ranking, citation integrity) |
+| `pnpm eval:evidence`                           | Experiment 01: offline claim verification on 45 labeled examples     |
 | `pnpm dev:web` / `pnpm dev:server`             | dev servers                                                          |
 | `pnpm build`                                   | web production build                                                 |
 | `pnpm typecheck`                               | official `tsc` across all packages                                   |
@@ -217,13 +238,148 @@ non-zero on any regression:
   zero-source no-citation rule, and identical extraction across arbitrary SSE
   token chunk splits (ignoring code spans and `[n](url)` links)
 
+### Experiment 01 — Does the cited evidence support the claim?
+
+Run `pnpm eval:evidence` from the repo root after installing dependencies. This
+experiment needs no database, API keys or network. For the full inputs, labels,
+rationales, predictions and metrics, run
+`pnpm eval:evidence --json > evidence-v1.json`.
+
+[The fixed dataset](server/src/eval/evidence/dataset.ts) contains 36 synthetic
+examples and 9 based on code excerpts from commit `ccdbb8a`. Each of 15 topics
+has three claims. Judge only the cited passages, even when another passage
+contains the answer. A claim is **supported** when all parts follow from the
+evidence, **contradicted** when any part conflicts with it, and **insufficient**
+otherwise. The three labels have 15 examples each.
+
+All 45 examples must pass `analyzeCitations` with at least one valid citation.
+The first control accepts every such claim. The second accepts only a literal
+sentence match after splitting the cited text on `。` and trimming whitespace.
+It assigns insufficient evidence to everything else. Neither control calls a
+model. These results measure the rules on this challenge set, not factual
+accuracy of generated reports.
+
+| Control          | Correct verdict | Supported recall | Contradiction recall | False supports among negatives |
+| ---------------- | --------------: | ---------------: | -------------------: | -----------------------------: |
+| `citation-only`  |           15/45 |            15/15 |                 0/15 |                          30/30 |
+| `exact-sentence` |           21/45 |             6/15 |                 0/15 |                           0/30 |
+
+For example, `cost-a` reverses a 30% increase. Both controls miss the
+contradiction. In `comparison-a` and `comparison-b`, the same comparison changes
+from insufficient to supported when a second citation supplies the denominator.
+
+To compare a new verifier, call `evaluate(evidenceCases, verify)` in
+[the evaluation CLI](server/src/eval/evidence/cli.ts). The callback receives
+only the claim and cited passages. Return a label or a promise for one.
+Rows are gold labels and columns are predictions. Undefined ratios are
+`null` in JSON and `n/a` in the console. Invalid fixtures and verifier
+errors fail the run. A low score is a measurement, not a CLI failure.
+Keep v1 fixed for comparisons and version any revised dataset separately.
+
+### Experiment 02 — Flash verification and independent critique
+
+`pnpm eval:evidence` and CI stay offline. To opt into a **paid** run, put
+`DEEPSEEK_API_KEY` in `server/.env` or export it locally. Use a new run name for
+an independent trial. Reusing a name resumes the saved requests.
+
+```bash
+pnpm eval:evidence --live --run trial-01
+pnpm eval:evidence --replay trial-01 --json > trial-01.json
+```
+
+The comparison pins `deepseek-flash` regardless of the app's model setting,
+disables thinking, uses temperature 0 and allows at most 256 output tokens
+per call. Each case sends the claim and cited passages to a direct judge,
+then to a separate critic. A fresh judge sees the original input and the
+critic's challenge. Neither role sees the direct answer. No labels, rationales
+or uncited passages are sent. All roles use the same model. One complete
+run uses 45 direct calls and 90 calls for critique plus review.
+
+Successful requests are saved under `server/.evidence-runs/<name>/` without
+headers. Use one process per name. `--replay` reads local records only, needs
+no key and fails on missing or mismatched inputs. `--live` stops on errors
+without automatic retries. Resuming can incur charges for unsaved calls.
+JSON includes per-call verdicts or challenges, token counts, time, and
+estimated CNY at [both list rates](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/).
+The sequential runner checks an estimated CNY 0.50 budget before each new
+request using peak rates and a conservative token allowance. The estimate
+covers recorded responses and cannot enforce a provider billing limit.
+
+The score uses the returned label even if its explanation disagrees. Latency
+percentiles use the sum of request durations per claim, including both stages
+of review. A replay reports the original usage and latency.
+On the original set, direct verification scored 40/45 and full review 41/45.
+A post-hoc simulation suggested reviewing only initially supported claims
+(43/45). We froze this policy before running the next set.
+
+### Experiment 03 — Selective verification
+
+[The second dataset](server/src/eval/evidence/dataset-v2.ts) has 45 independent
+synthetic scenarios, one claim each, with 15 examples per verdict. No v1 claim
+or passage is repeated. The routing rule, labels and input data were committed
+in `e7c0229` before the first live call. The judge, critic and settings are
+unchanged from Experiment 02.
+
+| Flash strategy                        |           Correct | Contradictions detected | False supports | Calls |     Median / P95 | Est. CNY |
+| ------------------------------------- | ----------------: | ----------------------: | -------------: | ----: | ---------------: | -------: |
+| V2 · Direct                           |     40/45 (88.9%) |                   11/15 |           4/30 |    45 |   719 / 1,103 ms |  0.02732 |
+| V3 · Critic then judge on every claim |     41/45 (91.1%) |                   14/15 |           1/30 |    90 | 1,442 / 1,791 ms |  0.05531 |
+| V4 · Review only initial support      | **43/45 (95.6%)** |                   14/15 |       **0/30** |    83 | 1,021 / 2,435 ms |  0.05110 |
+
+V4 accepted the direct verdict on 26 claims and sent 19 to the critic and
+a fresh judge. That corrected four false supports and introduced one error.
+Compared with V3, V4 used seven fewer calls and cost about 7.6% less, but
+its slowest cases took longer because a reviewed claim needs three calls.
+The two offline controls each scored 15/45. No supported claim was a literal
+sentence match in this set.
+
+**What went wrong?** In `v2-diff`, the initial judge marked the evidence
+insufficient despite a net increase of 3 files instead of the claimed 9.
+V4 skipped it. In `v2-retention`, review treated “ingestion” and “写入” as
+different starting points. The frozen label treats them as equivalent.
+That translation is debatable. We retained the original label. This is a
+single small, balanced benchmark of evidence judgments. It cannot establish
+accuracy on generated research reports or a universal advantage for V4.
+
+#### Reproduce the comparison
+
+```bash
+# Offline controls only
+pnpm eval:evidence --dataset evidence-v2
+
+# Paid, Flash only. Run the selective policy first.
+pnpm eval:evidence --dataset evidence-v2 --live --selective --run trial-02
+
+# Paid. Reuse the same name to fill in the missing full-review controls.
+pnpm eval:evidence --dataset evidence-v2 --live --run trial-02
+
+# Offline export for the dashboard after the paired run
+pnpm eval:evidence --dataset evidence-v2 --replay trial-02 --json > trial-02.json
+```
+
+The second stage reused all 83 successful requests and added 52. The combined
+run used 135 unique calls, 22,826 input and 4,623 output tokens. Peak list
+rates give an estimate of CNY 0.08264. Per-strategy costs overlap. Use
+`comparison.usage` for the combined total. With only the first stage recorded,
+add `--selective` to the replay command. Checkpoints are local and excluded
+from Git and Docker.
+
+### Evaluation dashboard
+
+The dashboard at `/evaluation` bundles [the original results](web/src/features/evaluation/flash-v1.json)
+and [the new results](web/src/features/evaluation/flash-v2.json). It reconstructs
+V4 from the shared V2 and V3 responses, without storing duplicate calls.
+Select **V2 → V4** or **V2 → V3** to see which judgments changed. **导入结果**
+reads a full paired JSON export for either dataset in browser memory. Reload
+to restore the bundled results. CSV export supports all rows or the current
+filter. The page never reads the private checkpoint directory.
+
 ## Known gaps
 
 - execution is in-process: a crash loses in-flight work (startup recovery only
   marks stale rows as failed, it does not resume them)
 - no refresh tokens, no logout invalidation (the JWT stays valid until it expires)
 - no rate limiting, so a logged-in user can burn the model quota freely
-- no rate limiting
 - single replica only: migrations on start and in-process task execution both
   assume one instance
 - metrics are pull-based JSON, not a Prometheus scrape format

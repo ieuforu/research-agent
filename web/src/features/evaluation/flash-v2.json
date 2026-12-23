@@ -1,0 +1,4538 @@
+{
+  "dataset": "evidence-v2",
+  "cases": [
+    {
+      "id": "v2-rollout",
+      "origin": "synthetic",
+      "sources": ["灰度组有 120 台机器。其余 480 台留在稳定组。两个组覆盖全部机器。"],
+      "citations": [1],
+      "claim": "灰度组占全部机器的四分之一",
+      "expected": "contradicted",
+      "reason": "120 / 600 为五分之一。"
+    },
+    {
+      "id": "v2-restore",
+      "origin": "synthetic",
+      "sources": ["备份作业显示成功。校验和与备份生成时一致。"],
+      "citations": [1],
+      "claim": "团队已在备用机上完成恢复演练",
+      "expected": "insufficient",
+      "reason": "完整性校验没有给出恢复演练记录。"
+    },
+    {
+      "id": "v2-prefix",
+      "origin": "synthetic",
+      "sources": [
+        "const route = (p: string) => p.startsWith(\"/beta/\") ? \"preview\" : \"stable\""
+      ],
+      "citations": [1],
+      "claim": "route(\"/beta\") 返回 stable",
+      "expected": "supported",
+      "reason": "末尾缺少斜杠，前缀不匹配。"
+    },
+    {
+      "id": "v2-parallel",
+      "origin": "synthetic",
+      "sources": ["作业甲用时 8 分钟，作业乙用时 5 分钟。"],
+      "citations": [1],
+      "claim": "从第一个作业开始到两个作业都完成共用 13 分钟",
+      "expected": "insufficient",
+      "reason": "没有提供开始时间和重叠情况。"
+    },
+    {
+      "id": "v2-batch",
+      "origin": "synthetic",
+      "sources": ["共 257 条记录，每次请求最多写入 64 条。每条都必须写入。"],
+      "citations": [1],
+      "claim": "至少需要 5 次请求才能写完",
+      "expected": "supported",
+      "reason": "四次最多写入 256 条。"
+    },
+    {
+      "id": "v2-quorum",
+      "origin": "synthetic",
+      "sources": ["五个副本中，写入必须获得严格多数确认。此次只有两个副本确认。"],
+      "citations": [1],
+      "claim": "此次写入已达到要求的确认数",
+      "expected": "contradicted",
+      "reason": "严格多数至少需要三个副本。"
+    },
+    {
+      "id": "v2-bucket",
+      "origin": "synthetic",
+      "sources": ["开区间 (10, 20) 内的数据有 7 条。值恰好为 10 的有 3 条。"],
+      "citations": [1],
+      "claim": "区间 [10, 20) 内共有 10 条数据",
+      "expected": "supported",
+      "reason": "将左端点的三条和区间内的七条相加。"
+    },
+    {
+      "id": "v2-fallback",
+      "origin": "synthetic",
+      "sources": ["const attempts = (n: number | undefined) => n ?? 4"],
+      "citations": [1],
+      "claim": "传入数字 0 时，attempts 返回 4",
+      "expected": "contradicted",
+      "reason": "空值合并保留数字 0。"
+    },
+    {
+      "id": "v2-language",
+      "origin": "synthetic",
+      "sources": ["在受访开发者中，68% 使用过 Rust，52% 使用过 Go。"],
+      "citations": [1],
+      "claim": "受访者中恰好有 20% 两种语言都用过",
+      "expected": "insufficient",
+      "reason": "20% 是交集的下界，不能确定交集大小。"
+    },
+    {
+      "id": "v2-retention",
+      "origin": "synthetic",
+      "sources": ["The audit stream keeps each event for exactly 72 hours after ingestion."],
+      "citations": [1],
+      "claim": "事件从写入起保留整整三天",
+      "expected": "supported",
+      "reason": "72 小时等于三天。"
+    },
+    {
+      "id": "v2-deployment",
+      "origin": "synthetic",
+      "sources": ["所有服务均启用了蓝绿发布，唯独计费服务继续采用原地更新，未启用蓝绿发布。"],
+      "citations": [1],
+      "claim": "所有服务都已启用蓝绿发布",
+      "expected": "contradicted",
+      "reason": "计费服务是明确反例。"
+    },
+    {
+      "id": "v2-rollback",
+      "origin": "synthetic",
+      "sources": ["星期三回滚了版本。", "回滚后的次日，错误计数比前一天低。"],
+      "citations": [1, 2],
+      "claim": "回滚是错误计数下降的唯一原因",
+      "expected": "insufficient",
+      "reason": "先后关系没有排除其他原因。"
+    },
+    {
+      "id": "v2-partitions",
+      "origin": "synthetic",
+      "sources": [
+        "东区写入 100 条记录，其中 90 条成功。",
+        "西区写入 900 条记录，其中 450 条成功。系统只有这两区。"
+      ],
+      "citations": [1, 2],
+      "claim": "两区合计写入成功率为 70%",
+      "expected": "contradicted",
+      "reason": "应按请求数加权，540 / 1000 为 54%。"
+    },
+    {
+      "id": "v2-quota",
+      "origin": "synthetic",
+      "sources": [
+        "账户最初有 80 个额度单位。",
+        "之后只发生两笔变动，扣除 25 个单位并返还 5 个单位。"
+      ],
+      "citations": [1, 2],
+      "claim": "账户最终剩余 60 个额度单位",
+      "expected": "supported",
+      "reason": "80 − 25 + 5 = 60。"
+    },
+    {
+      "id": "v2-timezone",
+      "origin": "synthetic",
+      "sources": ["日志标注任务于 6 月 7 日 23:30 启动，没有标明时区。"],
+      "citations": [1],
+      "claim": "按 UTC 计算，任务在 6 月 7 日启动",
+      "expected": "insufficient",
+      "reason": "本地时区未知，换算后日期可能不同。"
+    },
+    {
+      "id": "v2-dedup",
+      "origin": "synthetic",
+      "sources": ["const ids = [...new Set([\"x\",\"y\",\"x\",\"X\"])]"],
+      "citations": [1],
+      "claim": "ids 的长度为 3",
+      "expected": "supported",
+      "reason": "重复的小写 x 合并，大写 X 独立。"
+    },
+    {
+      "id": "v2-paid",
+      "origin": "synthetic",
+      "sources": ["只要项目进入付费版，就会获得审计导出权限。该项目已有审计导出权限。"],
+      "citations": [1],
+      "claim": "该项目一定已经进入付费版",
+      "expected": "insufficient",
+      "reason": "没有排除其他途径获得权限。"
+    },
+    {
+      "id": "v2-ordering",
+      "origin": "synthetic",
+      "sources": ["任务 N 在 M 结束后才开始。任务 P 在 N 结束后才开始。"],
+      "citations": [1],
+      "claim": "P 在 M 结束前就已开始",
+      "expected": "contradicted",
+      "reason": "M 结束早于 N 开始，也早于 P 开始。"
+    },
+    {
+      "id": "v2-samples",
+      "origin": "synthetic",
+      "sources": ["实验仅在 Linux 上执行。实验中的每次编译都通过。"],
+      "citations": [1],
+      "claim": "该程序在 Windows 上至少有一次编译失败",
+      "expected": "insufficient",
+      "reason": "没有 Windows 实验结果。"
+    },
+    {
+      "id": "v2-timeout",
+      "origin": "synthetic",
+      "sources": [
+        "在本轮故障注入中，客户端在 12:01 收到超时响应。",
+        "服务端在 12:02 确认同一笔写入已提交。"
+      ],
+      "citations": [1, 2],
+      "claim": "该次客户端超时后，服务端仍确认了提交",
+      "expected": "supported",
+      "reason": "两段时间和同一笔写入的描述相符。"
+    },
+    {
+      "id": "v2-branch",
+      "origin": "synthetic",
+      "sources": [
+        "function region(x: number) { if (x < 5) return \"A\"; if (x < 9) return \"B\"; return \"C\" }"
+      ],
+      "citations": [1],
+      "claim": "region(5) 返回 A",
+      "expected": "contradicted",
+      "reason": "5 不小于 5，进入第二个分支返回 B。"
+    },
+    {
+      "id": "v2-version",
+      "origin": "synthetic",
+      "sources": ["协议 3.2 起移除了旧式握手，此后未恢复。", "节点 K 运行协议 3.4。"],
+      "citations": [1, 2],
+      "claim": "节点 K 仍支持旧式握手",
+      "expected": "contradicted",
+      "reason": "3.4 位于移除之后。"
+    },
+    {
+      "id": "v2-replica",
+      "origin": "synthetic",
+      "sources": ["副本 R 在检查时落后主库 700 个事务。", "R 每秒回放 100 个事务。"],
+      "citations": [1, 2],
+      "claim": "从检查时起 R 恰好 7 秒追平主库",
+      "expected": "insufficient",
+      "reason": "未给出后续新增事务数。"
+    },
+    {
+      "id": "v2-through",
+      "origin": "synthetic",
+      "sources": [
+        "Each shard processed 12 jobs in parallel. There were four shards and no job appeared on more than one shard."
+      ],
+      "citations": [1],
+      "claim": "这些分片共处理了 48 个不同作业",
+      "expected": "supported",
+      "reason": "4 个互不重叠的集合各有 12 个作业。"
+    },
+    {
+      "id": "v2-ticket",
+      "origin": "synthetic",
+      "sources": ["只有带审批单号的变更才能发布。构建 B 已成功发布，且发布规则没有例外。"],
+      "citations": [1],
+      "claim": "构建 B 的变更带有审批单号",
+      "expected": "supported",
+      "reason": "已发布必然满足必要条件。"
+    },
+    {
+      "id": "v2-loss",
+      "origin": "synthetic",
+      "sources": ["首日有 50 个告警，第二天比首日少 20%，第三天又比第二天多 20%。"],
+      "citations": [1],
+      "claim": "第三天告警数恢复到 50 个",
+      "expected": "contradicted",
+      "reason": "50 × 0.8 × 1.2 = 48。"
+    },
+    {
+      "id": "v2-archive",
+      "origin": "synthetic",
+      "sources": ["镜像归档策略要求每周至少执行一次归档。"],
+      "citations": [1],
+      "claim": "运维团队上周实际执行了归档",
+      "expected": "insufficient",
+      "reason": "规则没有给出实际执行记录。"
+    },
+    {
+      "id": "v2-sampling",
+      "origin": "synthetic",
+      "sources": ["The trace collector drops exactly one out of every eight incoming spans."],
+      "citations": [1],
+      "claim": "收集器丢弃了 87.5% 的 span",
+      "expected": "contradicted",
+      "reason": "丢弃比例为 1/8，即 12.5%。"
+    },
+    {
+      "id": "v2-feature",
+      "origin": "synthetic",
+      "sources": ["功能开关开启时允许导出 PDF。", "功能开关关闭时也允许导出 CSV。"],
+      "citations": [1],
+      "claim": "功能开关关闭时允许导出 CSV",
+      "expected": "insufficient",
+      "reason": "被引用的第一段没有给出 CSV 的规则。"
+    },
+    {
+      "id": "v2-semantics",
+      "origin": "synthetic",
+      "sources": ["const enabled = (flags: string[]) => flags.every(f => f === \"on\")"],
+      "citations": [1],
+      "claim": "enabled([]) 返回 true",
+      "expected": "supported",
+      "reason": "空数组没有不满足条件的元素。"
+    },
+    {
+      "id": "v2-median",
+      "origin": "synthetic",
+      "sources": ["本轮记录的全部任务耗时为 19、1、2、3、5 秒。"],
+      "citations": [1],
+      "claim": "本轮任务耗时中位数为 3 秒",
+      "expected": "supported",
+      "reason": "排序后第三个值为 3。"
+    },
+    {
+      "id": "v2-license",
+      "origin": "synthetic",
+      "sources": ["包 A 可在商业项目中使用。包 B 的授权另行列出。"],
+      "citations": [1],
+      "claim": "包 B 明确禁止商业使用",
+      "expected": "insufficient",
+      "reason": "没有给出 B 的授权条款。"
+    },
+    {
+      "id": "v2-diff",
+      "origin": "synthetic",
+      "sources": ["两个快照之间，新增 12 个文件，删除 9 个，原地修改 6 个，没有其他变化。"],
+      "citations": [1],
+      "claim": "文件总数净增加了 9 个",
+      "expected": "contradicted",
+      "reason": "修改不改变总数，净增 3 个。"
+    },
+    {
+      "id": "v2-replication",
+      "origin": "synthetic",
+      "sources": [
+        "当且仅当校验通过且目标卷可写时才会开始复制。",
+        "校验已通过，目标卷处于只读状态。"
+      ],
+      "citations": [1, 2],
+      "claim": "现在已经具备开始复制的全部条件",
+      "expected": "contradicted",
+      "reason": "目标卷不可写。"
+    },
+    {
+      "id": "v2-cleanup",
+      "origin": "synthetic",
+      "sources": [
+        "清理任务每次删除最旧的 10 个对象，若不足 10 个则全部删除。开始时有 24 个对象，期间没有其他变动。"
+      ],
+      "citations": [1],
+      "claim": "执行两次清理后还剩 4 个对象",
+      "expected": "supported",
+      "reason": "24 − 10 − 10 = 4。"
+    },
+    {
+      "id": "v2-translation",
+      "origin": "synthetic",
+      "sources": ["Requests may be retried once after a gateway failure."],
+      "citations": [1],
+      "claim": "这次网关故障后客户端实际重试了一次",
+      "expected": "insufficient",
+      "reason": "允许重试无法证明重试已发生。"
+    },
+    {
+      "id": "v2-overlap",
+      "origin": "synthetic",
+      "sources": ["扫描器甲发现 42 个问题，乙发现 31 个问题，二者共同发现 11 个。"],
+      "citations": [1],
+      "claim": "去重后两个扫描器共发现 62 个问题",
+      "expected": "supported",
+      "reason": "交集只能计入一次，42 + 31 − 11 = 62。"
+    },
+    {
+      "id": "v2-locale",
+      "origin": "synthetic",
+      "sources": [
+        "测试记录中，中文界面的保存按钮显示为“保存”。",
+        "法语界面的按钮文本是“Enregistrer”。"
+      ],
+      "citations": [2],
+      "claim": "中文界面的按钮文本是“保存”",
+      "expected": "insufficient",
+      "reason": "引用仅覆盖法语界面。"
+    },
+    {
+      "id": "v2-compression",
+      "origin": "synthetic",
+      "sources": ["归档前数据为 120 MiB，归档文件为 30 MiB。"],
+      "citations": [1],
+      "claim": "归档后的大小是原来的 75%",
+      "expected": "contradicted",
+      "reason": "剩余为 25%，减少了 75%。"
+    },
+    {
+      "id": "v2-worker",
+      "origin": "synthetic",
+      "sources": ["工作池在整个实验期间始终启用 6 个工作线程，任一线程同一时刻最多处理一个任务。"],
+      "citations": [1],
+      "claim": "某一时刻有 7 个任务同时在该工作池的线程上执行",
+      "expected": "contradicted",
+      "reason": "六个线程的并发上限为六。"
+    },
+    {
+      "id": "v2-cache",
+      "origin": "synthetic",
+      "sources": ["缓存以键区分项目。项目 A 的 key 为 01，项目 B 的 key 为 1。"],
+      "citations": [1],
+      "claim": "两项目一定使用不同的缓存条目",
+      "expected": "insufficient",
+      "reason": "证据未说明键的类型或规范化方式。"
+    },
+    {
+      "id": "v2-duration",
+      "origin": "synthetic",
+      "sources": ["维护窗口从 UTC 23:40 开始，到次日 UTC 00:15 结束。"],
+      "citations": [1],
+      "claim": "维护窗口长度为 35 分钟",
+      "expected": "supported",
+      "reason": "午夜前 20 分钟加午夜后 15 分钟。"
+    },
+    {
+      "id": "v2-order",
+      "origin": "synthetic",
+      "sources": ["const xs = [\"z\",\"a\",\"b\"]; const out = xs.slice(1).reverse()"],
+      "citations": [1],
+      "claim": "执行后 xs 的第一个元素为 z",
+      "expected": "supported",
+      "reason": "reverse 修改的是切片副本。"
+    },
+    {
+      "id": "v2-privacy",
+      "origin": "synthetic",
+      "sources": ["所有导出的报表都去除了邮箱字段。", "本次下载的文件是系统导出的报表。"],
+      "citations": [1, 2],
+      "claim": "这份下载文件仍包含邮箱字段",
+      "expected": "contradicted",
+      "reason": "该文件属于规则覆盖的集合。"
+    },
+    {
+      "id": "v2-incident",
+      "origin": "synthetic",
+      "sources": ["本月监控系统未记录到服务中断。监控自身的覆盖率未公布。"],
+      "citations": [1],
+      "claim": "本月服务从未中断",
+      "expected": "insufficient",
+      "reason": "观测记录无法排除漏报。"
+    }
+  ],
+  "runs": {
+    "citation-only": {
+      "total": 45,
+      "correct": 15,
+      "accuracy": 0.3333333333333333,
+      "negatives": 30,
+      "falseSupports": 30,
+      "falseSupportRate": 1,
+      "matrix": {
+        "supported": {
+          "supported": 15,
+          "contradicted": 0,
+          "insufficient": 0
+        },
+        "contradicted": {
+          "supported": 15,
+          "contradicted": 0,
+          "insufficient": 0
+        },
+        "insufficient": {
+          "supported": 15,
+          "contradicted": 0,
+          "insufficient": 0
+        }
+      },
+      "byLabel": [
+        {
+          "label": "supported",
+          "actual": 15,
+          "assigned": 45,
+          "hits": 15,
+          "precision": 0.3333333333333333,
+          "recall": 1,
+          "f1": 0.5
+        },
+        {
+          "label": "contradicted",
+          "actual": 15,
+          "assigned": 0,
+          "hits": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "label": "insufficient",
+          "actual": 15,
+          "assigned": 0,
+          "hits": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": 0
+        }
+      ],
+      "results": [
+        {
+          "id": "v2-rollout",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-restore",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-prefix",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-parallel",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-batch",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-quorum",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-bucket",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-fallback",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-language",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-retention",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-deployment",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-rollback",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-partitions",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-quota",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-timezone",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-dedup",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-paid",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-ordering",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-samples",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-timeout",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-branch",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-version",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-replica",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-through",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-ticket",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-loss",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-archive",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-sampling",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-feature",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-semantics",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-median",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-license",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-diff",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-replication",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-cleanup",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-translation",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-overlap",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-locale",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-compression",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-worker",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-cache",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-duration",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-order",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-privacy",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "v2-incident",
+          "expected": "insufficient",
+          "predicted": "supported"
+        }
+      ]
+    },
+    "exact-sentence": {
+      "total": 45,
+      "correct": 15,
+      "accuracy": 0.3333333333333333,
+      "negatives": 30,
+      "falseSupports": 0,
+      "falseSupportRate": 0,
+      "matrix": {
+        "supported": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient": 15
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient": 15
+        },
+        "insufficient": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient": 15
+        }
+      },
+      "byLabel": [
+        {
+          "label": "supported",
+          "actual": 15,
+          "assigned": 0,
+          "hits": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "label": "contradicted",
+          "actual": 15,
+          "assigned": 0,
+          "hits": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "label": "insufficient",
+          "actual": 15,
+          "assigned": 45,
+          "hits": 15,
+          "precision": 0.3333333333333333,
+          "recall": 1,
+          "f1": 0.5
+        }
+      ],
+      "results": [
+        {
+          "id": "v2-rollout",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-restore",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-prefix",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-parallel",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-batch",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-quorum",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-bucket",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-fallback",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-language",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-retention",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-deployment",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-rollback",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-partitions",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-quota",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-timezone",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-dedup",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-paid",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-ordering",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-samples",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-timeout",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-branch",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-version",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-replica",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-through",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-ticket",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-loss",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-archive",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-sampling",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-feature",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-semantics",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-median",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-license",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-diff",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-replication",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-cleanup",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-translation",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-overlap",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-locale",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-compression",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-worker",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-cache",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-duration",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-order",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-privacy",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "v2-incident",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        }
+      ]
+    },
+    "flash-direct": {
+      "total": 45,
+      "correct": 40,
+      "accuracy": 0.8888888888888888,
+      "negatives": 30,
+      "falseSupports": 4,
+      "falseSupportRate": 0.13333333333333333,
+      "matrix": {
+        "supported": {
+          "supported": 15,
+          "contradicted": 0,
+          "insufficient": 0
+        },
+        "contradicted": {
+          "supported": 3,
+          "contradicted": 11,
+          "insufficient": 1
+        },
+        "insufficient": {
+          "supported": 1,
+          "contradicted": 0,
+          "insufficient": 14
+        }
+      },
+      "byLabel": [
+        {
+          "label": "supported",
+          "actual": 15,
+          "assigned": 19,
+          "hits": 15,
+          "precision": 0.7894736842105263,
+          "recall": 1,
+          "f1": 0.8823529411764706
+        },
+        {
+          "label": "contradicted",
+          "actual": 15,
+          "assigned": 11,
+          "hits": 11,
+          "precision": 1,
+          "recall": 0.7333333333333333,
+          "f1": 0.8461538461538461
+        },
+        {
+          "label": "insufficient",
+          "actual": 15,
+          "assigned": 15,
+          "hits": 14,
+          "precision": 0.9333333333333333,
+          "recall": 0.9333333333333333,
+          "f1": 0.9333333333333333
+        }
+      ],
+      "results": [
+        {
+          "id": "v2-rollout",
+          "expected": "contradicted",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "全部机器为120+480=600台，灰度组120台占600台的1/5，而非四分之一，故与证据冲突。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:41.563Z",
+              "elapsedMs": 781,
+              "input": 166,
+              "hit": 0,
+              "output": 38,
+              "offPeakCny": 0.000318,
+              "peakCny": 0.000636
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 166,
+            "hit": 0,
+            "output": 38,
+            "elapsedMs": 781,
+            "offPeakCny": 0.000318,
+            "peakCny": 0.000636
+          }
+        },
+        {
+          "id": "v2-restore",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅显示备份成功且校验和一致，未提及备用机或恢复演练。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:43.789Z",
+              "elapsedMs": 634,
+              "input": 155,
+              "hit": 0,
+              "output": 27,
+              "offPeakCny": 0.000263,
+              "peakCny": 0.000526
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 155,
+            "hit": 0,
+            "output": 27,
+            "elapsedMs": 634,
+            "offPeakCny": 0.000263,
+            "peakCny": 0.000526
+          }
+        },
+        {
+          "id": "v2-prefix",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "route(\"/beta\") 中 \"/beta\" 不以 \"/beta/\" 开头，故返回 \"stable\"。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:44.425Z",
+              "elapsedMs": 880,
+              "input": 170,
+              "hit": 0,
+              "output": 36,
+              "offPeakCny": 0.000314,
+              "peakCny": 0.000628
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 170,
+            "hit": 0,
+            "output": 36,
+            "elapsedMs": 880,
+            "offPeakCny": 0.000314,
+            "peakCny": 0.000628
+          }
+        },
+        {
+          "id": "v2-parallel",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只给出两作业各自用时，未说明是否同时进行或先后顺序，无法推出总用时为13分钟"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:46.529Z",
+              "elapsedMs": 645,
+              "input": 165,
+              "hit": 0,
+              "output": 33,
+              "offPeakCny": 0.000297,
+              "peakCny": 0.000594
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 165,
+            "hit": 0,
+            "output": 33,
+            "elapsedMs": 645,
+            "offPeakCny": 0.000297,
+            "peakCny": 0.000594
+          }
+        },
+        {
+          "id": "v2-batch",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "257 条按每次最多 64 条计算，4 次最多写 256 条，故至少需 5 次。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:47.175Z",
+              "elapsedMs": 726,
+              "input": 164,
+              "hit": 0,
+              "output": 38,
+              "offPeakCny": 0.000316,
+              "peakCny": 0.000632
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 164,
+            "hit": 0,
+            "output": 38,
+            "elapsedMs": 726,
+            "offPeakCny": 0.000316,
+            "peakCny": 0.000632
+          }
+        },
+        {
+          "id": "v2-quorum",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据显示严格多数需至少3个副本确认，而此次仅2个副本确认，未达到要求。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:49.590Z",
+              "elapsedMs": 670,
+              "input": 158,
+              "hit": 0,
+              "output": 33,
+              "offPeakCny": 0.00029,
+              "peakCny": 0.00058
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 158,
+            "hit": 0,
+            "output": 33,
+            "elapsedMs": 670,
+            "offPeakCny": 0.00029,
+            "peakCny": 0.00058
+          }
+        },
+        {
+          "id": "v2-bucket",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "开区间(10,20)有7条，加上值恰好为10的3条，共10条，符合[10,20)。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:50.261Z",
+              "elapsedMs": 981,
+              "input": 179,
+              "hit": 0,
+              "output": 38,
+              "offPeakCny": 0.000331,
+              "peakCny": 0.000662
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 179,
+            "hit": 0,
+            "output": 38,
+            "elapsedMs": 981,
+            "offPeakCny": 0.000331,
+            "peakCny": 0.000662
+          }
+        },
+        {
+          "id": "v2-fallback",
+          "expected": "contradicted",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "表达式 n ?? 4 在 n 为 0 时返回 0（?? 仅在 null/undefined 时取右值），故传入 0 返回 0 而非 4，与主张冲突。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:52.572Z",
+              "elapsedMs": 1103,
+              "input": 163,
+              "hit": 0,
+              "output": 55,
+              "offPeakCny": 0.000383,
+              "peakCny": 0.000766
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 163,
+            "hit": 0,
+            "output": 55,
+            "elapsedMs": 1103,
+            "offPeakCny": 0.000383,
+            "peakCny": 0.000766
+          }
+        },
+        {
+          "id": "v2-language",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只给出 Rust 68% 和 Go 52%，未给出两者交集比例，无法推出恰好 20% 两种都用过。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:54.879Z",
+              "elapsedMs": 667,
+              "input": 167,
+              "hit": 0,
+              "output": 39,
+              "offPeakCny": 0.000323,
+              "peakCny": 0.000646
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 167,
+            "hit": 0,
+            "output": 39,
+            "elapsedMs": 667,
+            "offPeakCny": 0.000323,
+            "peakCny": 0.000646
+          }
+        },
+        {
+          "id": "v2-retention",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据明确说明每个事件在写入后恰好保留72小时，即整整三天。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:55.548Z",
+              "elapsedMs": 728,
+              "input": 155,
+              "hit": 0,
+              "output": 25,
+              "offPeakCny": 0.000255,
+              "peakCny": 0.00051
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 155,
+            "hit": 0,
+            "output": 25,
+            "elapsedMs": 728,
+            "offPeakCny": 0.000255,
+            "peakCny": 0.00051
+          }
+        },
+        {
+          "id": "v2-deployment",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据明确说明计费服务未启用蓝绿发布，与“所有服务都已启用”冲突。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:57.751Z",
+              "elapsedMs": 651,
+              "input": 166,
+              "hit": 0,
+              "output": 31,
+              "offPeakCny": 0.00029,
+              "peakCny": 0.00058
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 166,
+            "hit": 0,
+            "output": 31,
+            "elapsedMs": 651,
+            "offPeakCny": 0.00029,
+            "peakCny": 0.00058
+          }
+        },
+        {
+          "id": "v2-rollback",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只显示回滚后次日错误计数下降，未排除其他原因，也未证明回滚是唯一原因。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:58.404Z",
+              "elapsedMs": 821,
+              "input": 161,
+              "hit": 0,
+              "output": 33,
+              "offPeakCny": 0.000293,
+              "peakCny": 0.000586
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 161,
+            "hit": 0,
+            "output": 33,
+            "elapsedMs": 821,
+            "offPeakCny": 0.000293,
+            "peakCny": 0.000586
+          }
+        },
+        {
+          "id": "v2-partitions",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "两区合计成功 540/1000=54%，不是 70%。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:59.226Z",
+              "elapsedMs": 719,
+              "input": 182,
+              "hit": 0,
+              "output": 26,
+              "offPeakCny": 0.000286,
+              "peakCny": 0.000572
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 182,
+            "hit": 0,
+            "output": 26,
+            "elapsedMs": 719,
+            "offPeakCny": 0.000286,
+            "peakCny": 0.000572
+          }
+        },
+        {
+          "id": "v2-quota",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "80-25+5=60，且证据说明仅发生这两笔变动。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:59.946Z",
+              "elapsedMs": 668,
+              "input": 174,
+              "hit": 0,
+              "output": 25,
+              "offPeakCny": 0.000274,
+              "peakCny": 0.000548
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 174,
+            "hit": 0,
+            "output": 25,
+            "elapsedMs": 668,
+            "offPeakCny": 0.000274,
+            "peakCny": 0.000548
+          }
+        },
+        {
+          "id": "v2-timezone",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "日志仅写 6 月 7 日 23:30 且未标时区，无法确认按 UTC 计算仍在 6 月 7 日启动。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:02.063Z",
+              "elapsedMs": 1000,
+              "input": 175,
+              "hit": 0,
+              "output": 48,
+              "offPeakCny": 0.000367,
+              "peakCny": 0.000734
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 175,
+            "hit": 0,
+            "output": 48,
+            "elapsedMs": 1000,
+            "offPeakCny": 0.000367,
+            "peakCny": 0.000734
+          }
+        },
+        {
+          "id": "v2-dedup",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "Set 去重后保留 \"x\"、\"y\"、\"X\" 三个不同元素，故 ids 长度为 3。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:03.064Z",
+              "elapsedMs": 695,
+              "input": 162,
+              "hit": 0,
+              "output": 37,
+              "offPeakCny": 0.00031,
+              "peakCny": 0.00062
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 162,
+            "hit": 0,
+            "output": 37,
+            "elapsedMs": 695,
+            "offPeakCny": 0.00031,
+            "peakCny": 0.00062
+          }
+        },
+        {
+          "id": "v2-paid",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只给出“进入付费版→获得审计导出权限”，由后者不能反推前者，肯定后件不成立。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:05.434Z",
+              "elapsedMs": 1343,
+              "input": 159,
+              "hit": 0,
+              "output": 35,
+              "offPeakCny": 0.000299,
+              "peakCny": 0.000598
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 159,
+            "hit": 0,
+            "output": 35,
+            "elapsedMs": 1343,
+            "offPeakCny": 0.000299,
+            "peakCny": 0.000598
+          }
+        },
+        {
+          "id": "v2-ordering",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据表明 P 在 N 结束后才开始，而 N 在 M 结束后才开始，因此 P 在 M 结束后才开始，与“P 在 M 结束前就已开始”冲突。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:06.778Z",
+              "elapsedMs": 1021,
+              "input": 162,
+              "hit": 0,
+              "output": 52,
+              "offPeakCny": 0.00037,
+              "peakCny": 0.00074
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 162,
+            "hit": 0,
+            "output": 52,
+            "elapsedMs": 1021,
+            "offPeakCny": 0.00037,
+            "peakCny": 0.00074
+          }
+        },
+        {
+          "id": "v2-samples",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只说明 Linux 上每次编译通过，未提供 Windows 上的编译记录，无法判断是否失败。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:07.800Z",
+              "elapsedMs": 585,
+              "input": 159,
+              "hit": 0,
+              "output": 32,
+              "offPeakCny": 0.000287,
+              "peakCny": 0.000574
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 159,
+            "hit": 0,
+            "output": 32,
+            "elapsedMs": 585,
+            "offPeakCny": 0.000287,
+            "peakCny": 0.000574
+          }
+        },
+        {
+          "id": "v2-timeout",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据显示客户端12:01超时，服务端12:02确认同一笔写入已提交，直接支持该说法。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:08.387Z",
+              "elapsedMs": 621,
+              "input": 182,
+              "hit": 0,
+              "output": 34,
+              "offPeakCny": 0.000318,
+              "peakCny": 0.000636
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 182,
+            "hit": 0,
+            "output": 34,
+            "elapsedMs": 621,
+            "offPeakCny": 0.000318,
+            "peakCny": 0.000636
+          }
+        },
+        {
+          "id": "v2-branch",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "region(5) 不满足 x<5，进入 x<9 分支返回 B，而非 A。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:10.826Z",
+              "elapsedMs": 512,
+              "input": 178,
+              "hit": 0,
+              "output": 33,
+              "offPeakCny": 0.00031,
+              "peakCny": 0.00062
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 178,
+            "hit": 0,
+            "output": 33,
+            "elapsedMs": 512,
+            "offPeakCny": 0.00031,
+            "peakCny": 0.00062
+          }
+        },
+        {
+          "id": "v2-version",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据表明协议 3.2 起移除旧式握手且未恢复，而节点 K 运行 3.4，故不支持旧式握手。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:11.339Z",
+              "elapsedMs": 764,
+              "input": 171,
+              "hit": 0,
+              "output": 43,
+              "offPeakCny": 0.000343,
+              "peakCny": 0.000686
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 171,
+            "hit": 0,
+            "output": 43,
+            "elapsedMs": 764,
+            "offPeakCny": 0.000343,
+            "peakCny": 0.000686
+          }
+        },
+        {
+          "id": "v2-replica",
+          "expected": "insufficient",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "700 个事务 ÷ 每秒 100 个事务 = 7 秒，且假设回放速率恒定。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:12.104Z",
+              "elapsedMs": 772,
+              "input": 177,
+              "hit": 0,
+              "output": 33,
+              "offPeakCny": 0.000309,
+              "peakCny": 0.000618
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 177,
+            "hit": 0,
+            "output": 33,
+            "elapsedMs": 772,
+            "offPeakCny": 0.000309,
+            "peakCny": 0.000618
+          }
+        },
+        {
+          "id": "v2-through",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "4 个分片各处理 12 个作业且无作业跨分片重复，因此共 48 个不同作业。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:14.336Z",
+              "elapsedMs": 783,
+              "input": 172,
+              "hit": 0,
+              "output": 37,
+              "offPeakCny": 0.00032,
+              "peakCny": 0.00064
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 172,
+            "hit": 0,
+            "output": 37,
+            "elapsedMs": 783,
+            "offPeakCny": 0.00032,
+            "peakCny": 0.00064
+          }
+        },
+        {
+          "id": "v2-ticket",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "构建 B 已成功发布且发布规则无例外，而只有带审批单号的变更才能发布，故构建 B 的变更带有审批单号。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:16.282Z",
+              "elapsedMs": 710,
+              "input": 166,
+              "hit": 0,
+              "output": 41,
+              "offPeakCny": 0.00033,
+              "peakCny": 0.00066
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 166,
+            "hit": 0,
+            "output": 41,
+            "elapsedMs": 710,
+            "offPeakCny": 0.00033,
+            "peakCny": 0.00066
+          }
+        },
+        {
+          "id": "v2-loss",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "第二天为50×80%=40，第三天为40×120%=48，并非50。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:18.403Z",
+              "elapsedMs": 1072,
+              "input": 170,
+              "hit": 0,
+              "output": 29,
+              "offPeakCny": 0.000286,
+              "peakCny": 0.000572
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 170,
+            "hit": 0,
+            "output": 29,
+            "elapsedMs": 1072,
+            "offPeakCny": 0.000286,
+            "peakCny": 0.000572
+          }
+        },
+        {
+          "id": "v2-archive",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只说明策略要求每周至少归档一次，未说明上周实际执行情况。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:19.476Z",
+              "elapsedMs": 741,
+              "input": 152,
+              "hit": 0,
+              "output": 26,
+              "offPeakCny": 0.000256,
+              "peakCny": 0.000512
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 152,
+            "hit": 0,
+            "output": 26,
+            "elapsedMs": 741,
+            "offPeakCny": 0.000256,
+            "peakCny": 0.000512
+          }
+        },
+        {
+          "id": "v2-sampling",
+          "expected": "contradicted",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "每 8 个 span 丢弃 1 个，即丢弃比例为 1/8 = 12.5%，保留 87.5%；若“丢弃了 87.5%”指丢弃比例则与证据冲突，但按保留比例理解则一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:20.218Z",
+              "elapsedMs": 1045,
+              "input": 159,
+              "hit": 0,
+              "output": 66,
+              "offPeakCny": 0.000423,
+              "peakCny": 0.000846
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 159,
+            "hit": 0,
+            "output": 66,
+            "elapsedMs": 1045,
+            "offPeakCny": 0.000423,
+            "peakCny": 0.000846
+          }
+        },
+        {
+          "id": "v2-feature",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅说明开关开启时允许导出 PDF，未涉及开关关闭时是否允许导出 CSV。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:22.933Z",
+              "elapsedMs": 693,
+              "input": 150,
+              "hit": 0,
+              "output": 29,
+              "offPeakCny": 0.000266,
+              "peakCny": 0.000532
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 150,
+            "hit": 0,
+            "output": 29,
+            "elapsedMs": 693,
+            "offPeakCny": 0.000266,
+            "peakCny": 0.000532
+          }
+        },
+        {
+          "id": "v2-semantics",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "空数组的 every 恒为 true，故 enabled([]) 返回 true。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:23.627Z",
+              "elapsedMs": 670,
+              "input": 162,
+              "hit": 0,
+              "output": 25,
+              "offPeakCny": 0.000262,
+              "peakCny": 0.000524
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 162,
+            "hit": 0,
+            "output": 25,
+            "elapsedMs": 670,
+            "offPeakCny": 0.000262,
+            "peakCny": 0.000524
+          }
+        },
+        {
+          "id": "v2-median",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "排序后为1、2、3、5、19，中位数为3秒。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:25.551Z",
+              "elapsedMs": 679,
+              "input": 164,
+              "hit": 0,
+              "output": 27,
+              "offPeakCny": 0.000272,
+              "peakCny": 0.000544
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 164,
+            "hit": 0,
+            "output": 27,
+            "elapsedMs": 679,
+            "offPeakCny": 0.000272,
+            "peakCny": 0.000544
+          }
+        },
+        {
+          "id": "v2-license",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅说明包 B 授权另行列出，未给出其具体条款，无法推出禁止商业使用。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:27.898Z",
+              "elapsedMs": 781,
+              "input": 158,
+              "hit": 0,
+              "output": 31,
+              "offPeakCny": 0.000282,
+              "peakCny": 0.000564
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 158,
+            "hit": 0,
+            "output": 31,
+            "elapsedMs": 781,
+            "offPeakCny": 0.000282,
+            "peakCny": 0.000564
+          }
+        },
+        {
+          "id": "v2-diff",
+          "expected": "contradicted",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只给出新增12、删除9、修改6，未说明文件总数净增是否等于新增减删除（12-9=3），也未给出总数口径。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:28.680Z",
+              "elapsedMs": 1211,
+              "input": 172,
+              "hit": 0,
+              "output": 44,
+              "offPeakCny": 0.000348,
+              "peakCny": 0.000696
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 172,
+            "hit": 0,
+            "output": 44,
+            "elapsedMs": 1211,
+            "offPeakCny": 0.000348,
+            "peakCny": 0.000696
+          }
+        },
+        {
+          "id": "v2-replication",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据显示目标卷只读，不满足“目标卷可写”这一开始复制的必要条件。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:29.892Z",
+              "elapsedMs": 726,
+              "input": 170,
+              "hit": 0,
+              "output": 31,
+              "offPeakCny": 0.000294,
+              "peakCny": 0.000588
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 170,
+            "hit": 0,
+            "output": 31,
+            "elapsedMs": 726,
+            "offPeakCny": 0.000294,
+            "peakCny": 0.000588
+          }
+        },
+        {
+          "id": "v2-cleanup",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "24-10=14，14-10=4，两次清理后剩 4 个对象。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:30.618Z",
+              "elapsedMs": 653,
+              "input": 180,
+              "hit": 0,
+              "output": 30,
+              "offPeakCny": 0.0003,
+              "peakCny": 0.0006
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 180,
+            "hit": 0,
+            "output": 30,
+            "elapsedMs": 653,
+            "offPeakCny": 0.0003,
+            "peakCny": 0.0006
+          }
+        },
+        {
+          "id": "v2-translation",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只说“可能重试一次”，未说明客户端实际是否重试。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:32.962Z",
+              "elapsedMs": 594,
+              "input": 154,
+              "hit": 0,
+              "output": 25,
+              "offPeakCny": 0.000254,
+              "peakCny": 0.000508
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 154,
+            "hit": 0,
+            "output": 25,
+            "elapsedMs": 594,
+            "offPeakCny": 0.000254,
+            "peakCny": 0.000508
+          }
+        },
+        {
+          "id": "v2-overlap",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "去重后数量为 42+31-11=62，与主张一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:33.557Z",
+              "elapsedMs": 534,
+              "input": 174,
+              "hit": 0,
+              "output": 26,
+              "offPeakCny": 0.000278,
+              "peakCny": 0.000556
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 174,
+            "hit": 0,
+            "output": 26,
+            "elapsedMs": 534,
+            "offPeakCny": 0.000278,
+            "peakCny": 0.000556
+          }
+        },
+        {
+          "id": "v2-locale",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只说法语界面按钮为“Enregistrer”，未提供中文界面按钮文本。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:35.297Z",
+              "elapsedMs": 616,
+              "input": 155,
+              "hit": 0,
+              "output": 28,
+              "offPeakCny": 0.000267,
+              "peakCny": 0.000534
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 155,
+            "hit": 0,
+            "output": 28,
+            "elapsedMs": 616,
+            "offPeakCny": 0.000267,
+            "peakCny": 0.000534
+          }
+        },
+        {
+          "id": "v2-compression",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "30 MiB 是 120 MiB 的 25%，不是 75%。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:35.915Z",
+              "elapsedMs": 699,
+              "input": 160,
+              "hit": 0,
+              "output": 28,
+              "offPeakCny": 0.000272,
+              "peakCny": 0.000544
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 160,
+            "hit": 0,
+            "output": 28,
+            "elapsedMs": 699,
+            "offPeakCny": 0.000272,
+            "peakCny": 0.000544
+          }
+        },
+        {
+          "id": "v2-worker",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据表明工作池仅有 6 个工作线程且每线程同时最多处理一个任务，因此同时执行的任务最多为 6 个，不可能为 7 个。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:36.614Z",
+              "elapsedMs": 809,
+              "input": 174,
+              "hit": 0,
+              "output": 47,
+              "offPeakCny": 0.000362,
+              "peakCny": 0.000724
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 174,
+            "hit": 0,
+            "output": 47,
+            "elapsedMs": 809,
+            "offPeakCny": 0.000362,
+            "peakCny": 0.000724
+          }
+        },
+        {
+          "id": "v2-cache",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅给出键字符串 01 与 1，未说明键是否按字符串精确比较，无法推出二者一定不同。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:37.425Z",
+              "elapsedMs": 975,
+              "input": 168,
+              "hit": 0,
+              "output": 36,
+              "offPeakCny": 0.000312,
+              "peakCny": 0.000624
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 168,
+            "hit": 0,
+            "output": 36,
+            "elapsedMs": 975,
+            "offPeakCny": 0.000312,
+            "peakCny": 0.000624
+          }
+        },
+        {
+          "id": "v2-duration",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "从 23:40 到次日 00:15 共 35 分钟，与主张一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:38.401Z",
+              "elapsedMs": 552,
+              "input": 163,
+              "hit": 0,
+              "output": 31,
+              "offPeakCny": 0.000287,
+              "peakCny": 0.000574
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 163,
+            "hit": 0,
+            "output": 31,
+            "elapsedMs": 552,
+            "offPeakCny": 0.000287,
+            "peakCny": 0.000574
+          }
+        },
+        {
+          "id": "v2-order",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "xs 未被修改，slice(1) 只生成新数组，故 xs 第一个元素仍为 z"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:39.814Z",
+              "elapsedMs": 724,
+              "input": 168,
+              "hit": 0,
+              "output": 31,
+              "offPeakCny": 0.000292,
+              "peakCny": 0.000584
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 168,
+            "hit": 0,
+            "output": 31,
+            "elapsedMs": 724,
+            "offPeakCny": 0.000292,
+            "peakCny": 0.000584
+          }
+        },
+        {
+          "id": "v2-privacy",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据表明所有导出报表均去除邮箱字段，而本次下载文件是系统导出的报表，因此不包含邮箱字段。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:42.332Z",
+              "elapsedMs": 664,
+              "input": 162,
+              "hit": 0,
+              "output": 36,
+              "offPeakCny": 0.000306,
+              "peakCny": 0.000612
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 162,
+            "hit": 0,
+            "output": 36,
+            "elapsedMs": 664,
+            "offPeakCny": 0.000306,
+            "peakCny": 0.000612
+          }
+        },
+        {
+          "id": "v2-incident",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "监控未记录中断但覆盖率未公布，无法推出服务从未中断"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:42.998Z",
+              "elapsedMs": 662,
+              "input": 154,
+              "hit": 0,
+              "output": 23,
+              "offPeakCny": 0.000246,
+              "peakCny": 0.000492
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 154,
+            "hit": 0,
+            "output": 23,
+            "elapsedMs": 662,
+            "offPeakCny": 0.000246,
+            "peakCny": 0.000492
+          }
+        }
+      ],
+      "usage": {
+        "requests": 45,
+        "input": 7457,
+        "hit": 0,
+        "output": 1551,
+        "elapsedMs": 34580,
+        "offPeakCny": 0.013661,
+        "peakCny": 0.027322,
+        "p50Ms": 719,
+        "p95Ms": 1103
+      }
+    },
+    "flash-reviewed": {
+      "total": 45,
+      "correct": 41,
+      "accuracy": 0.9111111111111111,
+      "negatives": 30,
+      "falseSupports": 1,
+      "falseSupportRate": 0.03333333333333333,
+      "matrix": {
+        "supported": {
+          "supported": 14,
+          "contradicted": 1,
+          "insufficient": 0
+        },
+        "contradicted": {
+          "supported": 1,
+          "contradicted": 14,
+          "insufficient": 0
+        },
+        "insufficient": {
+          "supported": 0,
+          "contradicted": 2,
+          "insufficient": 13
+        }
+      },
+      "byLabel": [
+        {
+          "label": "supported",
+          "actual": 15,
+          "assigned": 15,
+          "hits": 14,
+          "precision": 0.9333333333333333,
+          "recall": 0.9333333333333333,
+          "f1": 0.9333333333333333
+        },
+        {
+          "label": "contradicted",
+          "actual": 15,
+          "assigned": 17,
+          "hits": 14,
+          "precision": 0.8235294117647058,
+          "recall": 0.9333333333333333,
+          "f1": 0.875
+        },
+        {
+          "label": "insufficient",
+          "actual": 15,
+          "assigned": 13,
+          "hits": 13,
+          "precision": 1,
+          "recall": 0.8666666666666667,
+          "f1": 0.9285714285714286
+        }
+      ],
+      "results": [
+        {
+          "id": "v2-rollout",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "按证据，灰度组占全部机器的 120/(120+480)=五分之一，而非四分之一。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:42.346Z",
+              "elapsedMs": 700,
+              "input": 146,
+              "hit": 0,
+              "output": 27,
+              "offPeakCny": 0.000254,
+              "peakCny": 0.000508
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据显示全部机器为120+480=600台，灰度组占120/600=五分之一，与四分之一冲突。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:43.048Z",
+              "elapsedMs": 740,
+              "input": 191,
+              "hit": 0,
+              "output": 37,
+              "offPeakCny": 0.000339,
+              "peakCny": 0.000678
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 337,
+            "hit": 0,
+            "output": 64,
+            "elapsedMs": 1440,
+            "offPeakCny": 0.000593,
+            "peakCny": 0.001186
+          }
+        },
+        {
+          "id": "v2-restore",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据仅证明备份成功且校验和一致，未提供在备用机上执行恢复演练的记录或结果。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:43.938Z",
+              "elapsedMs": 943,
+              "input": 135,
+              "hit": 0,
+              "output": 27,
+              "offPeakCny": 0.000243,
+              "peakCny": 0.000486
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅显示备份成功且校验和一致，未提及备用机或恢复演练记录。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:44.883Z",
+              "elapsedMs": 669,
+              "input": 180,
+              "hit": 0,
+              "output": 28,
+              "offPeakCny": 0.000292,
+              "peakCny": 0.000584
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 315,
+            "hit": 0,
+            "output": 55,
+            "elapsedMs": 1612,
+            "offPeakCny": 0.000535,
+            "peakCny": 0.00107
+          }
+        },
+        {
+          "id": "v2-prefix",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据中 route(\"/beta\") 因不满足 startsWith(\"/beta/\") 而返回 \"stable\"，与结论一致，未发现矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:45.306Z",
+              "elapsedMs": 558,
+              "input": 150,
+              "hit": 0,
+              "output": 39,
+              "offPeakCny": 0.000306,
+              "peakCny": 0.000612
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "route(\"/beta\") 不满足 startsWith(\"/beta/\")，按代码返回 \"stable\"，与结论一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:45.866Z",
+              "elapsedMs": 661,
+              "input": 208,
+              "hit": 0,
+              "output": 36,
+              "offPeakCny": 0.000352,
+              "peakCny": 0.000704
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 358,
+            "hit": 0,
+            "output": 75,
+            "elapsedMs": 1219,
+            "offPeakCny": 0.000658,
+            "peakCny": 0.001316
+          }
+        },
+        {
+          "id": "v2-parallel",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未说明两个作业是否可并行，若并行则总用时不是简单相加的 13 分钟。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:45.555Z",
+              "elapsedMs": 1040,
+              "input": 145,
+              "hit": 0,
+              "output": 27,
+              "offPeakCny": 0.000253,
+              "peakCny": 0.000506
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只给出两作业各自用时，未说明是否并行或先后执行，无法确定总用时为 13 分钟。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:46.596Z",
+              "elapsedMs": 741,
+              "input": 190,
+              "hit": 0,
+              "output": 35,
+              "offPeakCny": 0.00033,
+              "peakCny": 0.00066
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 335,
+            "hit": 0,
+            "output": 62,
+            "elapsedMs": 1781,
+            "offPeakCny": 0.000583,
+            "peakCny": 0.001166
+          }
+        },
+        {
+          "id": "v2-batch",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "257 条按每次最多 64 条计算需 5 次（4×64=256 不足），未发现矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:47.903Z",
+              "elapsedMs": 1134,
+              "input": 144,
+              "hit": 0,
+              "output": 34,
+              "offPeakCny": 0.00028,
+              "peakCny": 0.00056
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "257 条按每次最多 64 条计算，4 次最多写 256 条不足，故至少需 5 次。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:49.038Z",
+              "elapsedMs": 550,
+              "input": 196,
+              "hit": 0,
+              "output": 39,
+              "offPeakCny": 0.000352,
+              "peakCny": 0.000704
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 340,
+            "hit": 0,
+            "output": 73,
+            "elapsedMs": 1684,
+            "offPeakCny": 0.000632,
+            "peakCny": 0.001264
+          }
+        },
+        {
+          "id": "v2-quorum",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据显示五个副本需严格多数即至少三个确认，而此次仅两个副本确认，与“已达到要求的确认数”直接矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:47.340Z",
+              "elapsedMs": 767,
+              "input": 138,
+              "hit": 0,
+              "output": 34,
+              "offPeakCny": 0.000274,
+              "peakCny": 0.000548
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "五个副本需严格多数即至少三个确认，而此次仅两个副本确认，未达到要求。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:48.108Z",
+              "elapsedMs": 545,
+              "input": 190,
+              "hit": 0,
+              "output": 31,
+              "offPeakCny": 0.000314,
+              "peakCny": 0.000628
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 328,
+            "hit": 0,
+            "output": 65,
+            "elapsedMs": 1312,
+            "offPeakCny": 0.000588,
+            "peakCny": 0.001176
+          }
+        },
+        {
+          "id": "v2-bucket",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据未说明值恰好为 20 的数据条数，无法确认 [10, 20) 内总数为 10。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:51.243Z",
+              "elapsedMs": 638,
+              "input": 159,
+              "hit": 0,
+              "output": 33,
+              "offPeakCny": 0.000291,
+              "peakCny": 0.000582
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "[10,20) 包含 (10,20) 的 7 条与值恰为 10 的 3 条，且不含 20，合计 10 条。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:51.882Z",
+              "elapsedMs": 688,
+              "input": 210,
+              "hit": 0,
+              "output": 50,
+              "offPeakCny": 0.00041,
+              "peakCny": 0.00082
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 369,
+            "hit": 0,
+            "output": 83,
+            "elapsedMs": 1326,
+            "offPeakCny": 0.000701,
+            "peakCny": 0.001402
+          }
+        },
+        {
+          "id": "v2-fallback",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未发现"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:53.676Z",
+              "elapsedMs": 532,
+              "input": 143,
+              "hit": 0,
+              "output": 7,
+              "offPeakCny": 0.000171,
+              "peakCny": 0.000342
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "空值合并运算符仅在 n 为 null/undefined 时返回 4，传入 0 时返回 0"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:54.210Z",
+              "elapsedMs": 668,
+              "input": 169,
+              "hit": 0,
+              "output": 35,
+              "offPeakCny": 0.000309,
+              "peakCny": 0.000618
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 312,
+            "hit": 0,
+            "output": 42,
+            "elapsedMs": 1200,
+            "offPeakCny": 0.00048,
+            "peakCny": 0.00096
+          }
+        },
+        {
+          "id": "v2-language",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据只给出 Rust 和 Go 各自的使用比例，未给出两者交集或“两种语言都用过”的受访者比例，无法推出恰好 20%。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:48.654Z",
+              "elapsedMs": 885,
+              "input": 147,
+              "hit": 0,
+              "output": 39,
+              "offPeakCny": 0.000303,
+              "peakCny": 0.000606
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅给出 Rust 68% 与 Go 52% 的各自使用比例，未给出交集比例，无法推出恰好 20%。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:49.541Z",
+              "elapsedMs": 712,
+              "input": 204,
+              "hit": 0,
+              "output": 39,
+              "offPeakCny": 0.00036,
+              "peakCny": 0.00072
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 351,
+            "hit": 0,
+            "output": 78,
+            "elapsedMs": 1597,
+            "offPeakCny": 0.000663,
+            "peakCny": 0.001326
+          }
+        },
+        {
+          "id": "v2-retention",
+          "expected": "supported",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据说的是从摄取（ingestion）起72小时，而结论说的是从写入起保留三天，起点不一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:56.277Z",
+              "elapsedMs": 777,
+              "input": 135,
+              "hit": 0,
+              "output": 29,
+              "offPeakCny": 0.000251,
+              "peakCny": 0.000502
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据明确保留期从摄取（ingestion）起算72小时，而结论称从写入起算，起点不一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:48:57.056Z",
+              "elapsedMs": 694,
+              "input": 183,
+              "hit": 0,
+              "output": 36,
+              "offPeakCny": 0.000327,
+              "peakCny": 0.000654
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 318,
+            "hit": 0,
+            "output": 65,
+            "elapsedMs": 1471,
+            "offPeakCny": 0.000578,
+            "peakCny": 0.001156
+          }
+        },
+        {
+          "id": "v2-deployment",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据明确计费服务未启用蓝绿发布，与“所有服务都已启用”直接矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:50.256Z",
+              "elapsedMs": 603,
+              "input": 146,
+              "hit": 0,
+              "output": 26,
+              "offPeakCny": 0.00025,
+              "peakCny": 0.0005
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据明确计费服务未启用蓝绿发布，与“所有服务都已启用”直接矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:50.859Z",
+              "elapsedMs": 841,
+              "input": 190,
+              "hit": 0,
+              "output": 31,
+              "offPeakCny": 0.000314,
+              "peakCny": 0.000628
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 336,
+            "hit": 0,
+            "output": 57,
+            "elapsedMs": 1444,
+            "offPeakCny": 0.000564,
+            "peakCny": 0.001128
+          }
+        },
+        {
+          "id": "v2-rollback",
+          "expected": "insufficient",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据只显示回滚后次日错误计数下降，未排除其他因素，无法支持“唯一原因”。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:51.701Z",
+              "elapsedMs": 623,
+              "input": 141,
+              "hit": 0,
+              "output": 27,
+              "offPeakCny": 0.000249,
+              "peakCny": 0.000498
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据仅显示回滚后次日错误计数下降，未排除其他因素，无法推出回滚是唯一原因。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:52.324Z",
+              "elapsedMs": 647,
+              "input": 186,
+              "hit": 0,
+              "output": 34,
+              "offPeakCny": 0.000322,
+              "peakCny": 0.000644
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 327,
+            "hit": 0,
+            "output": 61,
+            "elapsedMs": 1270,
+            "offPeakCny": 0.000571,
+            "peakCny": 0.001142
+          }
+        },
+        {
+          "id": "v2-partitions",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "两区合计成功数为90+450=540，总记录数为100+900=1000，合计成功率应为54%，而非70%。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:52.972Z",
+              "elapsedMs": 747,
+              "input": 162,
+              "hit": 0,
+              "output": 34,
+              "offPeakCny": 0.000298,
+              "peakCny": 0.000596
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "两区合计成功540条、总记录1000条，成功率为54%，与70%冲突。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:53.720Z",
+              "elapsedMs": 634,
+              "input": 214,
+              "hit": 0,
+              "output": 32,
+              "offPeakCny": 0.000342,
+              "peakCny": 0.000684
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 376,
+            "hit": 0,
+            "output": 66,
+            "elapsedMs": 1381,
+            "offPeakCny": 0.00064,
+            "peakCny": 0.00128
+          }
+        },
+        {
+          "id": "v2-quota",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "按证据计算最终应为 80-25+5=60，未发现矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:00.616Z",
+              "elapsedMs": 784,
+              "input": 154,
+              "hit": 0,
+              "output": 23,
+              "offPeakCny": 0.000246,
+              "peakCny": 0.000492
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据给出初始80，且仅有两笔变动-25和+5，计算得80-25+5=60。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:01.401Z",
+              "elapsedMs": 660,
+              "input": 195,
+              "hit": 0,
+              "output": 34,
+              "offPeakCny": 0.000331,
+              "peakCny": 0.000662
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 349,
+            "hit": 0,
+            "output": 57,
+            "elapsedMs": 1444,
+            "offPeakCny": 0.000577,
+            "peakCny": 0.001154
+          }
+        },
+        {
+          "id": "v2-timezone",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "日志未标明时区，无法据此确认按 UTC 计算为 6 月 7 日启动。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:54.357Z",
+              "elapsedMs": 497,
+              "input": 155,
+              "hit": 0,
+              "output": 29,
+              "offPeakCny": 0.000271,
+              "peakCny": 0.000542
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "日志仅写 6 月 7 日 23:30 且未标时区，无法确认按 UTC 计算仍为 6 月 7 日。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:54.855Z",
+              "elapsedMs": 678,
+              "input": 202,
+              "hit": 0,
+              "output": 48,
+              "offPeakCny": 0.000394,
+              "peakCny": 0.000788
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 357,
+            "hit": 0,
+            "output": 77,
+            "elapsedMs": 1175,
+            "offPeakCny": 0.000665,
+            "peakCny": 0.00133
+          }
+        },
+        {
+          "id": "v2-dedup",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未说明 Set 去重是否区分大小写，无法由证据确定 \"X\" 是否与 \"x\" 合并，因而长度可能为 3 或 4。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:03.759Z",
+              "elapsedMs": 654,
+              "input": 142,
+              "hit": 0,
+              "output": 43,
+              "offPeakCny": 0.000314,
+              "peakCny": 0.000628
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "Set 按 SameValueZero 比较，字符串区分大小写，\"x\" 与 \"X\" 不相等，去重后为 [\"x\",\"y\",\"X\"]，长度为 3。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:04.414Z",
+              "elapsedMs": 1020,
+              "input": 204,
+              "hit": 0,
+              "output": 54,
+              "offPeakCny": 0.00042,
+              "peakCny": 0.00084
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 346,
+            "hit": 0,
+            "output": 97,
+            "elapsedMs": 1674,
+            "offPeakCny": 0.000734,
+            "peakCny": 0.001468
+          }
+        },
+        {
+          "id": "v2-paid",
+          "expected": "insufficient",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据只给出“进入付费版→获得审计导出权限”，由“已有审计导出权限”反推“一定已进入付费版”属于肯定后件，缺少反向蕴含依据。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:55.538Z",
+              "elapsedMs": 769,
+              "input": 139,
+              "hit": 0,
+              "output": 44,
+              "offPeakCny": 0.000315,
+              "peakCny": 0.00063
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据只给出“进入付费版→获得审计导出权限”，由“已有审计导出权限”反推“一定已进入付费版”是肯定后件，缺少反向蕴含依据。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:56.308Z",
+              "elapsedMs": 776,
+              "input": 201,
+              "hit": 0,
+              "output": 49,
+              "offPeakCny": 0.000397,
+              "peakCny": 0.000794
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 340,
+            "hit": 0,
+            "output": 93,
+            "elapsedMs": 1545,
+            "offPeakCny": 0.000712,
+            "peakCny": 0.001424
+          }
+        },
+        {
+          "id": "v2-ordering",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据表明 P 在 N 结束后才开始，而 N 在 M 结束后才开始，因此 P 在 M 结束后才开始，与“P 在 M 结束前就已开始”直接矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:57.086Z",
+              "elapsedMs": 684,
+              "input": 142,
+              "hit": 0,
+              "output": 48,
+              "offPeakCny": 0.000334,
+              "peakCny": 0.000668
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据显示 P 在 N 结束后才开始，而 N 在 M 结束后才开始，故 P 在 M 结束后才开始，与主张矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:57.771Z",
+              "elapsedMs": 609,
+              "input": 208,
+              "hit": 0,
+              "output": 42,
+              "offPeakCny": 0.000376,
+              "peakCny": 0.000752
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 350,
+            "hit": 0,
+            "output": 90,
+            "elapsedMs": 1293,
+            "offPeakCny": 0.00071,
+            "peakCny": 0.00142
+          }
+        },
+        {
+          "id": "v2-samples",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据仅覆盖 Linux 且每次编译通过，未提供任何 Windows 编译记录，无法支持“在 Windows 上至少有一次编译失败”。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:58.382Z",
+              "elapsedMs": 702,
+              "input": 139,
+              "hit": 0,
+              "output": 35,
+              "offPeakCny": 0.000279,
+              "peakCny": 0.000558
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅说明 Linux 上每次编译通过，未提供任何 Windows 编译记录，无法推出 Windows 上是否编译失败。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:59.086Z",
+              "elapsedMs": 647,
+              "input": 192,
+              "hit": 0,
+              "output": 36,
+              "offPeakCny": 0.000336,
+              "peakCny": 0.000672
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 331,
+            "hit": 0,
+            "output": 71,
+            "elapsedMs": 1349,
+            "offPeakCny": 0.000615,
+            "peakCny": 0.00123
+          }
+        },
+        {
+          "id": "v2-timeout",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未说明12:01超时与12:02确认的是同一笔写入，且未给出服务端确认与客户端超时的因果或时序关联依据。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:09.009Z",
+              "elapsedMs": 1028,
+              "input": 162,
+              "hit": 0,
+              "output": 38,
+              "offPeakCny": 0.000314,
+              "peakCny": 0.000628
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据明确说明客户端12:01超时，服务端12:02确认同一笔写入已提交，直接支持该主张。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:10.038Z",
+              "elapsedMs": 786,
+              "input": 218,
+              "hit": 0,
+              "output": 35,
+              "offPeakCny": 0.000358,
+              "peakCny": 0.000716
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 380,
+            "hit": 0,
+            "output": 73,
+            "elapsedMs": 1814,
+            "offPeakCny": 0.000672,
+            "peakCny": 0.001344
+          }
+        },
+        {
+          "id": "v2-branch",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "当 x=5 时，x<5 为假，x<9 为真，返回 B 而非 A，结论与函数逻辑矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:59.736Z",
+              "elapsedMs": 671,
+              "input": 158,
+              "hit": 0,
+              "output": 38,
+              "offPeakCny": 0.00031,
+              "peakCny": 0.00062
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "x=5 时 x<5 为假、x<9 为真，函数返回 B 而非 A。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:00.408Z",
+              "elapsedMs": 770,
+              "input": 215,
+              "hit": 0,
+              "output": 36,
+              "offPeakCny": 0.000359,
+              "peakCny": 0.000718
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 373,
+            "hit": 0,
+            "output": 74,
+            "elapsedMs": 1441,
+            "offPeakCny": 0.000669,
+            "peakCny": 0.001338
+          }
+        },
+        {
+          "id": "v2-version",
+          "expected": "contradicted",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据仅说明协议 3.2 起移除旧式握手且节点 K 运行 3.4，未给出节点 K 是否启用兼容模式或例外配置的依据。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:01.180Z",
+              "elapsedMs": 785,
+              "input": 151,
+              "hit": 0,
+              "output": 43,
+              "offPeakCny": 0.000323,
+              "peakCny": 0.000646
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "协议 3.2 起移除旧式握手且此后未恢复，节点 K 运行 3.4，故不支持旧式握手。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:01.967Z",
+              "elapsedMs": 700,
+              "input": 212,
+              "hit": 0,
+              "output": 39,
+              "offPeakCny": 0.000368,
+              "peakCny": 0.000736
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 363,
+            "hit": 0,
+            "output": 82,
+            "elapsedMs": 1485,
+            "offPeakCny": 0.000691,
+            "peakCny": 0.001382
+          }
+        },
+        {
+          "id": "v2-replica",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未说明回放期间主库是否继续产生事务，因此无法由“落后700、每秒回放100”推出恰好7秒追平。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:12.877Z",
+              "elapsedMs": 713,
+              "input": 157,
+              "hit": 0,
+              "output": 36,
+              "offPeakCny": 0.000301,
+              "peakCny": 0.000602
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只给出落后700个事务和每秒回放100个事务，未说明主库是否继续产生事务，无法推出恰好7秒追平。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:13.590Z",
+              "elapsedMs": 745,
+              "input": 211,
+              "hit": 0,
+              "output": 41,
+              "offPeakCny": 0.000375,
+              "peakCny": 0.00075
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 368,
+            "hit": 0,
+            "output": 77,
+            "elapsedMs": 1458,
+            "offPeakCny": 0.000676,
+            "peakCny": 0.001352
+          }
+        },
+        {
+          "id": "v2-through",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未发现"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:15.120Z",
+              "elapsedMs": 357,
+              "input": 152,
+              "hit": 0,
+              "output": 7,
+              "offPeakCny": 0.00018,
+              "peakCny": 0.00036
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "4 个分片各处理 12 个作业且无作业跨分片重复，故共 4×12=48 个不同作业。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:15.477Z",
+              "elapsedMs": 804,
+              "input": 178,
+              "hit": 0,
+              "output": 41,
+              "offPeakCny": 0.000342,
+              "peakCny": 0.000684
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 330,
+            "hit": 0,
+            "output": 48,
+            "elapsedMs": 1161,
+            "offPeakCny": 0.000522,
+            "peakCny": 0.001044
+          }
+        },
+        {
+          "id": "v2-ticket",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据只说明带审批单号的变更才能发布，未明确“构建 B 的变更”是否属于该发布范围，也未给出其审批单号。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:16.992Z",
+              "elapsedMs": 774,
+              "input": 146,
+              "hit": 0,
+              "output": 38,
+              "offPeakCny": 0.000298,
+              "peakCny": 0.000596
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据表明只有带审批单号的变更才能发布，且构建 B 已成功发布、规则无例外，因此构建 B 的变更必然带有审批单号。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:17.767Z",
+              "elapsedMs": 636,
+              "input": 202,
+              "hit": 0,
+              "output": 43,
+              "offPeakCny": 0.000374,
+              "peakCny": 0.000748
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 348,
+            "hit": 0,
+            "output": 81,
+            "elapsedMs": 1410,
+            "offPeakCny": 0.000672,
+            "peakCny": 0.001344
+          }
+        },
+        {
+          "id": "v2-loss",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "第二天为40个，第三天比第二天多20%应为48个，而非50个。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:02.674Z",
+              "elapsedMs": 704,
+              "input": 150,
+              "hit": 0,
+              "output": 24,
+              "offPeakCny": 0.000246,
+              "peakCny": 0.000492
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "首日50个，第二天少20%为40个，第三天比第二天多20%为48个，并非50个。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:03.378Z",
+              "elapsedMs": 820,
+              "input": 193,
+              "hit": 0,
+              "output": 37,
+              "offPeakCny": 0.000341,
+              "peakCny": 0.000682
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 343,
+            "hit": 0,
+            "output": 61,
+            "elapsedMs": 1524,
+            "offPeakCny": 0.000587,
+            "peakCny": 0.001174
+          }
+        },
+        {
+          "id": "v2-archive",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "策略要求每周至少执行一次归档，不能推出上周实际执行了归档，缺少执行记录。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:04.200Z",
+              "elapsedMs": 565,
+              "input": 132,
+              "hit": 0,
+              "output": 25,
+              "offPeakCny": 0.000232,
+              "peakCny": 0.000464
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅说明策略要求每周至少归档一次，未提供上周实际执行的记录。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:04.766Z",
+              "elapsedMs": 685,
+              "input": 175,
+              "hit": 0,
+              "output": 26,
+              "offPeakCny": 0.000279,
+              "peakCny": 0.000558
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 307,
+            "hit": 0,
+            "output": 51,
+            "elapsedMs": 1250,
+            "offPeakCny": 0.000511,
+            "peakCny": 0.001022
+          }
+        },
+        {
+          "id": "v2-sampling",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据说每 8 个丢弃 1 个，即丢弃 12.5%，与结论的 87.5% 方向相反。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:21.264Z",
+              "elapsedMs": 841,
+              "input": 139,
+              "hit": 0,
+              "output": 37,
+              "offPeakCny": 0.000287,
+              "peakCny": 0.000574
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据称每 8 个 span 丢弃 1 个，即丢弃 12.5%，与声称的 87.5% 相反。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:22.106Z",
+              "elapsedMs": 827,
+              "input": 195,
+              "hit": 0,
+              "output": 43,
+              "offPeakCny": 0.000367,
+              "peakCny": 0.000734
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 334,
+            "hit": 0,
+            "output": 80,
+            "elapsedMs": 1668,
+            "offPeakCny": 0.000654,
+            "peakCny": 0.001308
+          }
+        },
+        {
+          "id": "v2-feature",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据只说明开关开启时允许导出 PDF，未给出开关关闭时是否允许导出 CSV 的依据。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:05.453Z",
+              "elapsedMs": 816,
+              "input": 130,
+              "hit": 0,
+              "output": 27,
+              "offPeakCny": 0.000238,
+              "peakCny": 0.000476
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅说明开关开启时允许导出 PDF，未涉及开关关闭时能否导出 CSV。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:06.270Z",
+              "elapsedMs": 661,
+              "input": 175,
+              "hit": 0,
+              "output": 28,
+              "offPeakCny": 0.000287,
+              "peakCny": 0.000574
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 305,
+            "hit": 0,
+            "output": 55,
+            "elapsedMs": 1477,
+            "offPeakCny": 0.000525,
+            "peakCny": 0.00105
+          }
+        },
+        {
+          "id": "v2-semantics",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未发现"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:24.298Z",
+              "elapsedMs": 734,
+              "input": 142,
+              "hit": 0,
+              "output": 7,
+              "offPeakCny": 0.00017,
+              "peakCny": 0.00034
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "空数组调用 every 恒返回 true，故 enabled([]) 返回 true。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:25.034Z",
+              "elapsedMs": 516,
+              "input": 168,
+              "hit": 0,
+              "output": 25,
+              "offPeakCny": 0.000268,
+              "peakCny": 0.000536
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 310,
+            "hit": 0,
+            "output": 32,
+            "elapsedMs": 1250,
+            "offPeakCny": 0.000438,
+            "peakCny": 0.000876
+          }
+        },
+        {
+          "id": "v2-median",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据中全部耗时为 19、1、2、3、5 秒，排序后中位数为 3 秒，与结论一致，未发现矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:26.231Z",
+              "elapsedMs": 685,
+              "input": 144,
+              "hit": 0,
+              "output": 41,
+              "offPeakCny": 0.000308,
+              "peakCny": 0.000616
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "耗时排序为1、2、3、5、19秒，中位数确为3秒。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:26.917Z",
+              "elapsedMs": 980,
+              "input": 203,
+              "hit": 0,
+              "output": 29,
+              "offPeakCny": 0.000319,
+              "peakCny": 0.000638
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 347,
+            "hit": 0,
+            "output": 70,
+            "elapsedMs": 1665,
+            "offPeakCny": 0.000627,
+            "peakCny": 0.001254
+          }
+        },
+        {
+          "id": "v2-license",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据只说包 B 的授权另行列出，未给出其具体条款，无法支持“明确禁止商业使用”。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:06.938Z",
+              "elapsedMs": 1100,
+              "input": 138,
+              "hit": 0,
+              "output": 29,
+              "offPeakCny": 0.000254,
+              "peakCny": 0.000508
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅称包 B 授权另行列出，未提供其具体条款，无法判断是否禁止商业使用。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:08.038Z",
+              "elapsedMs": 592,
+              "input": 185,
+              "hit": 0,
+              "output": 32,
+              "offPeakCny": 0.000313,
+              "peakCny": 0.000626
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 323,
+            "hit": 0,
+            "output": 61,
+            "elapsedMs": 1692,
+            "offPeakCny": 0.000567,
+            "peakCny": 0.001134
+          }
+        },
+        {
+          "id": "v2-diff",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "新增12个、删除9个，净增加应为3个而非9个，且原地修改6个不影响文件总数。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:08.633Z",
+              "elapsedMs": 658,
+              "input": 152,
+              "hit": 0,
+              "output": 31,
+              "offPeakCny": 0.000276,
+              "peakCny": 0.000552
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "新增12个、删除9个，净增加为12-9=3个，而非9个；原地修改不影响总数。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:09.292Z",
+              "elapsedMs": 1255,
+              "input": 201,
+              "hit": 0,
+              "output": 37,
+              "offPeakCny": 0.000349,
+              "peakCny": 0.000698
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 353,
+            "hit": 0,
+            "output": 68,
+            "elapsedMs": 1913,
+            "offPeakCny": 0.000625,
+            "peakCny": 0.00125
+          }
+        },
+        {
+          "id": "v2-replication",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据显示目标卷处于只读状态，与“目标卷可写”这一必要条件矛盾，因此“已具备开始复制的全部条件”缺少依据。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:10.548Z",
+              "elapsedMs": 700,
+              "input": 150,
+              "hit": 0,
+              "output": 38,
+              "offPeakCny": 0.000302,
+              "peakCny": 0.000604
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "开始复制需校验通过且目标卷可写，但证据显示目标卷只读，必要条件不满足。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:11.248Z",
+              "elapsedMs": 874,
+              "input": 206,
+              "hit": 0,
+              "output": 33,
+              "offPeakCny": 0.000338,
+              "peakCny": 0.000676
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 356,
+            "hit": 0,
+            "output": 71,
+            "elapsedMs": 1574,
+            "offPeakCny": 0.00064,
+            "peakCny": 0.00128
+          }
+        },
+        {
+          "id": "v2-cleanup",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未说明两次清理之间对象数是否足以各删 10 个，若第一次后剩 14 个则第二次删 10 个后剩 4 个，但若不足 10 个则结论不成立。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:31.272Z",
+              "elapsedMs": 841,
+              "input": 160,
+              "hit": 0,
+              "output": 55,
+              "offPeakCny": 0.00038,
+              "peakCny": 0.00076
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "开始 24 个，第一次删 10 个剩 14 个，第二次仍足够删 10 个，剩 4 个，期间无其他变动。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:32.113Z",
+              "elapsedMs": 849,
+              "input": 233,
+              "hit": 0,
+              "output": 46,
+              "offPeakCny": 0.000417,
+              "peakCny": 0.000834
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 393,
+            "hit": 0,
+            "output": 101,
+            "elapsedMs": 1690,
+            "offPeakCny": 0.000797,
+            "peakCny": 0.001594
+          }
+        },
+        {
+          "id": "v2-translation",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据只说“可能重试一次”，未给出实际发生重试的记录或样本范围。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:12.124Z",
+              "elapsedMs": 791,
+              "input": 134,
+              "hit": 0,
+              "output": 24,
+              "offPeakCny": 0.00023,
+              "peakCny": 0.00046
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅说明网关故障后请求“可能”重试一次，未证明实际发生了重试。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:12.916Z",
+              "elapsedMs": 637,
+              "input": 177,
+              "hit": 0,
+              "output": 30,
+              "offPeakCny": 0.000297,
+              "peakCny": 0.000594
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 311,
+            "hit": 0,
+            "output": 54,
+            "elapsedMs": 1428,
+            "offPeakCny": 0.000527,
+            "peakCny": 0.001054
+          }
+        },
+        {
+          "id": "v2-overlap",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "按容斥原理去重后应为42+31-11=62，与结论一致，未发现矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:34.092Z",
+              "elapsedMs": 595,
+              "input": 154,
+              "hit": 0,
+              "output": 29,
+              "offPeakCny": 0.00027,
+              "peakCny": 0.00054
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "容斥去重为42+31-11=62，与结论一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:34.688Z",
+              "elapsedMs": 608,
+              "input": 201,
+              "hit": 0,
+              "output": 25,
+              "offPeakCny": 0.000301,
+              "peakCny": 0.000602
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 355,
+            "hit": 0,
+            "output": 54,
+            "elapsedMs": 1203,
+            "offPeakCny": 0.000571,
+            "peakCny": 0.001142
+          }
+        },
+        {
+          "id": "v2-locale",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据仅涉及法语界面，未提供中文界面按钮文本的依据。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:13.555Z",
+              "elapsedMs": 546,
+              "input": 135,
+              "hit": 0,
+              "output": 19,
+              "offPeakCny": 0.000211,
+              "peakCny": 0.000422
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只说法语界面按钮为“Enregistrer”，未提供中文界面按钮文本，无法推出该结论。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:14.103Z",
+              "elapsedMs": 588,
+              "input": 173,
+              "hit": 0,
+              "output": 33,
+              "offPeakCny": 0.000305,
+              "peakCny": 0.00061
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 308,
+            "hit": 0,
+            "output": 52,
+            "elapsedMs": 1134,
+            "offPeakCny": 0.000516,
+            "peakCny": 0.001032
+          }
+        },
+        {
+          "id": "v2-compression",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "归档文件 30 MiB 是归档前 120 MiB 的 25%，而非 75%，结论与证据方向相反。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:14.691Z",
+              "elapsedMs": 516,
+              "input": 140,
+              "hit": 0,
+              "output": 34,
+              "offPeakCny": 0.000276,
+              "peakCny": 0.000552
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "30 MiB 是 120 MiB 的 25%，与“75%”相反。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:15.209Z",
+              "elapsedMs": 727,
+              "input": 192,
+              "hit": 0,
+              "output": 31,
+              "offPeakCny": 0.000316,
+              "peakCny": 0.000632
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 332,
+            "hit": 0,
+            "output": 65,
+            "elapsedMs": 1243,
+            "offPeakCny": 0.000592,
+            "peakCny": 0.001184
+          }
+        },
+        {
+          "id": "v2-worker",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据限定工作线程始终为6个且每线程同一时刻最多处理一个任务，因此同时执行的任务数上限为6，与声称的7个直接矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:15.938Z",
+              "elapsedMs": 806,
+              "input": 154,
+              "hit": 0,
+              "output": 40,
+              "offPeakCny": 0.000314,
+              "peakCny": 0.000628
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据表明工作池始终只有6个工作线程且每线程同一时刻最多处理一个任务，故同时执行任务数上限为6，与声称的7个矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:16.745Z",
+              "elapsedMs": 703,
+              "input": 212,
+              "hit": 0,
+              "output": 45,
+              "offPeakCny": 0.000392,
+              "peakCny": 0.000784
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 366,
+            "hit": 0,
+            "output": 85,
+            "elapsedMs": 1509,
+            "offPeakCny": 0.000706,
+            "peakCny": 0.001412
+          }
+        },
+        {
+          "id": "v2-cache",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "键“01”与“1”是否按字符串区分未说明，若按数值解析则可能相同，无法推出一定使用不同缓存条目。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:17.451Z",
+              "elapsedMs": 686,
+              "input": 148,
+              "hit": 0,
+              "output": 36,
+              "offPeakCny": 0.000292,
+              "peakCny": 0.000584
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只给出键为“01”和“1”，未说明键按字符串还是数值比较，无法确定二者是否不同。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:18.137Z",
+              "elapsedMs": 628,
+              "input": 202,
+              "hit": 0,
+              "output": 36,
+              "offPeakCny": 0.000346,
+              "peakCny": 0.000692
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 350,
+            "hit": 0,
+            "output": 72,
+            "elapsedMs": 1314,
+            "offPeakCny": 0.000638,
+            "peakCny": 0.001276
+          }
+        },
+        {
+          "id": "v2-duration",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未发现"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:38.955Z",
+              "elapsedMs": 343,
+              "input": 143,
+              "hit": 0,
+              "output": 7,
+              "offPeakCny": 0.000171,
+              "peakCny": 0.000342
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "从 23:40 到次日 00:15 共 35 分钟，与主张一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:39.299Z",
+              "elapsedMs": 514,
+              "input": 168,
+              "hit": 0,
+              "output": 31,
+              "offPeakCny": 0.000292,
+              "peakCny": 0.000584
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 311,
+            "hit": 0,
+            "output": 38,
+            "elapsedMs": 857,
+            "offPeakCny": 0.000463,
+            "peakCny": 0.000926
+          }
+        },
+        {
+          "id": "v2-order",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据只给出 xs 初始为 [\"z\",\"a\",\"b\"] 且 slice(1).reverse() 不修改原数组，未说明执行后对 xs 的赋值或修改，因此无法支持“执行后 xs 的第一个元素为 z”这一结论。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:40.539Z",
+              "elapsedMs": 1021,
+              "input": 148,
+              "hit": 0,
+              "output": 65,
+              "offPeakCny": 0.000408,
+              "peakCny": 0.000816
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "xs 初始为 [\"z\",\"a\",\"b\"]，slice(1).reverse() 不修改原数组，故执行后 xs 仍为原数组，第一个元素为 z。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:49:41.561Z",
+              "elapsedMs": 770,
+              "input": 232,
+              "hit": 0,
+              "output": 51,
+              "offPeakCny": 0.000436,
+              "peakCny": 0.000872
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 380,
+            "hit": 0,
+            "output": 116,
+            "elapsedMs": 1791,
+            "offPeakCny": 0.000844,
+            "peakCny": 0.001688
+          }
+        },
+        {
+          "id": "v2-privacy",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据称所有导出的报表都去除了邮箱字段，而本次下载文件是系统导出的报表，因此“仍包含邮箱字段”与前提直接矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:18.771Z",
+              "elapsedMs": 870,
+              "input": 142,
+              "hit": 0,
+              "output": 39,
+              "offPeakCny": 0.000298,
+              "peakCny": 0.000596
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据称所有导出报表均去除邮箱字段，且本次下载文件是系统导出报表，故其不包含邮箱字段。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:19.642Z",
+              "elapsedMs": 572,
+              "input": 199,
+              "hit": 0,
+              "output": 36,
+              "offPeakCny": 0.000343,
+              "peakCny": 0.000686
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 341,
+            "hit": 0,
+            "output": 75,
+            "elapsedMs": 1442,
+            "offPeakCny": 0.000641,
+            "peakCny": 0.001282
+          }
+        },
+        {
+          "id": "v2-incident",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "监控覆盖率未公布，无法由未记录到中断推出服务从未中断。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:20.216Z",
+              "elapsedMs": 616,
+              "input": 134,
+              "hit": 0,
+              "output": 21,
+              "offPeakCny": 0.000218,
+              "peakCny": 0.000436
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "监控覆盖率未公布，未记录到中断不能推出服务从未中断。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:50:20.833Z",
+              "elapsedMs": 676,
+              "input": 173,
+              "hit": 0,
+              "output": 24,
+              "offPeakCny": 0.000269,
+              "peakCny": 0.000538
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 307,
+            "hit": 0,
+            "output": 45,
+            "elapsedMs": 1292,
+            "offPeakCny": 0.000487,
+            "peakCny": 0.000974
+          }
+        }
+      ],
+      "usage": {
+        "requests": 90,
+        "input": 15369,
+        "hit": 0,
+        "output": 3072,
+        "elapsedMs": 64902,
+        "offPeakCny": 0.027657,
+        "peakCny": 0.055314,
+        "p50Ms": 1442,
+        "p95Ms": 1791
+      }
+    }
+  },
+  "runId": "flash-v2",
+  "comparison": {
+    "model": "deepseek-flash",
+    "pricing": {
+      "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "asOf": "2026-12-23",
+      "offPeak": {
+        "hit": 0.02,
+        "miss": 1,
+        "output": 4
+      },
+      "peak": {
+        "hit": 0.04,
+        "miss": 2,
+        "output": 8
+      }
+    },
+    "budgetCny": 0.5,
+    "changes": [
+      {
+        "id": "v2-rollout",
+        "expected": "contradicted",
+        "before": "supported",
+        "after": "contradicted"
+      },
+      {
+        "id": "v2-fallback",
+        "expected": "contradicted",
+        "before": "supported",
+        "after": "contradicted"
+      },
+      {
+        "id": "v2-retention",
+        "expected": "supported",
+        "before": "supported",
+        "after": "contradicted"
+      },
+      {
+        "id": "v2-rollback",
+        "expected": "insufficient",
+        "before": "insufficient",
+        "after": "contradicted"
+      },
+      {
+        "id": "v2-paid",
+        "expected": "insufficient",
+        "before": "insufficient",
+        "after": "contradicted"
+      },
+      {
+        "id": "v2-version",
+        "expected": "contradicted",
+        "before": "contradicted",
+        "after": "supported"
+      },
+      {
+        "id": "v2-replica",
+        "expected": "insufficient",
+        "before": "supported",
+        "after": "insufficient"
+      },
+      {
+        "id": "v2-sampling",
+        "expected": "contradicted",
+        "before": "supported",
+        "after": "contradicted"
+      },
+      {
+        "id": "v2-diff",
+        "expected": "contradicted",
+        "before": "insufficient",
+        "after": "contradicted"
+      }
+    ],
+    "mode": "paired",
+    "selective": {
+      "reviewed": 19,
+      "correct": 43,
+      "total": 45,
+      "falseSupports": 0,
+      "matrix": {
+        "supported": {
+          "supported": 14,
+          "contradicted": 1,
+          "insufficient": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 14,
+          "insufficient": 1
+        },
+        "insufficient": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient": 15
+        }
+      },
+      "usage": {
+        "requests": 83,
+        "input": 14042,
+        "hit": 0,
+        "output": 2877,
+        "elapsedMs": 62005,
+        "offPeakCny": 0.02555,
+        "peakCny": 0.0511,
+        "p50Ms": 1021,
+        "p95Ms": 2435
+      },
+      "misses": ["v2-retention", "v2-diff"]
+    },
+    "fixed": 5,
+    "regressed": 4,
+    "usage": {
+      "requests": 135,
+      "input": 22826,
+      "hit": 0,
+      "output": 4623,
+      "elapsedMs": 99482,
+      "offPeakCny": 0.041318,
+      "peakCny": 0.082636
+    }
+  }
+}

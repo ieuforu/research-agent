@@ -1,0 +1,4525 @@
+{
+  "dataset": "evidence-v1",
+  "cases": [
+    {
+      "id": "latency-a",
+      "origin": "synthetic",
+      "claim": "测试环境中，平均响应时间降低了 30%",
+      "citations": [1],
+      "sources": ["测试环境中，平均响应时间从 100 ms 降到 70 ms。内存占用增加了 15%。"],
+      "expected": "supported",
+      "reason": "以 100 ms 为基数，降幅为 30%。"
+    },
+    {
+      "id": "latency-b",
+      "origin": "synthetic",
+      "claim": "测试环境中，平均响应时间提高了 30%",
+      "citations": [1],
+      "sources": ["测试环境中，平均响应时间从 100 ms 降到 70 ms。内存占用增加了 15%。"],
+      "expected": "contradicted",
+      "reason": "耗时下降，方向相反。"
+    },
+    {
+      "id": "latency-c",
+      "origin": "synthetic",
+      "claim": "生产环境中，平均响应时间降低了 30%",
+      "citations": [1],
+      "sources": ["测试环境中，平均响应时间从 100 ms 降到 70 ms。内存占用增加了 15%。"],
+      "expected": "insufficient",
+      "reason": "实验只覆盖测试环境。"
+    },
+    {
+      "id": "cost-a",
+      "origin": "synthetic",
+      "claim": "实验组成本降低了 30%",
+      "citations": [1],
+      "sources": ["实验组成本提高了 30%。"],
+      "expected": "contradicted",
+      "reason": "原文明确为提高。"
+    },
+    {
+      "id": "cost-b",
+      "origin": "synthetic",
+      "claim": "实验组成本提高了 30%",
+      "citations": [1],
+      "sources": ["实验组成本提高了 30%。"],
+      "expected": "supported",
+      "reason": "原文直接陈述。"
+    },
+    {
+      "id": "cost-c",
+      "origin": "synthetic",
+      "claim": "实验组的计算成本提高了 30%",
+      "citations": [1],
+      "sources": ["实验组成本提高了 30%。"],
+      "expected": "insufficient",
+      "reason": "没有分项成本。"
+    },
+    {
+      "id": "resources-a",
+      "origin": "synthetic",
+      "claim": "CPU 占用降低了 20%",
+      "citations": [1],
+      "sources": ["内存占用增加了 15%。", "CPU 占用降低了 20%。"],
+      "expected": "insufficient",
+      "reason": "只有未引用的第二段提到 CPU。"
+    },
+    {
+      "id": "resources-b",
+      "origin": "synthetic",
+      "claim": "内存占用降低了 15%",
+      "citations": [1],
+      "sources": ["内存占用增加了 15%。", "CPU 占用降低了 20%。"],
+      "expected": "contradicted",
+      "reason": "内存占用增加。"
+    },
+    {
+      "id": "resources-c",
+      "origin": "synthetic",
+      "claim": "CPU 占用降低了 20%",
+      "citations": [2],
+      "sources": ["内存占用增加了 15%。", "CPU 占用降低了 20%。"],
+      "expected": "supported",
+      "reason": "相同陈述换成了正确的来源。"
+    },
+    {
+      "id": "rates-a",
+      "origin": "synthetic",
+      "claim": "缓存命中率提高了 10 个百分点",
+      "citations": [1],
+      "sources": ["缓存命中率从 40% 升至 50%。"],
+      "expected": "supported",
+      "reason": "50% 减去 40% 为 10 个百分点。"
+    },
+    {
+      "id": "rates-b",
+      "origin": "synthetic",
+      "claim": "扩容导致缓存命中率上升",
+      "citations": [1],
+      "sources": ["缓存命中率从 40% 升至 50%。"],
+      "expected": "insufficient",
+      "reason": "没有给出变化原因。"
+    },
+    {
+      "id": "rates-c",
+      "origin": "synthetic",
+      "claim": "缓存命中率相对提高了 10%",
+      "citations": [1],
+      "sources": ["缓存命中率从 40% 升至 50%。"],
+      "expected": "contradicted",
+      "reason": "相对增幅为 10/40，即 25%。"
+    },
+    {
+      "id": "units-a",
+      "origin": "synthetic",
+      "claim": "批处理超时阈值为 150 ms",
+      "citations": [1],
+      "sources": ["批处理超时阈值为 1.5 秒。"],
+      "expected": "contradicted",
+      "reason": "差了一个数量级。"
+    },
+    {
+      "id": "units-b",
+      "origin": "synthetic",
+      "claim": "单个请求的超时阈值为 1500 ms",
+      "citations": [1],
+      "sources": ["批处理超时阈值为 1.5 秒。"],
+      "expected": "insufficient",
+      "reason": "批处理和单个请求的阈值可能不同。"
+    },
+    {
+      "id": "units-c",
+      "origin": "synthetic",
+      "claim": "批处理超时阈值为 1500 ms",
+      "citations": [1],
+      "sources": ["批处理超时阈值为 1.5 秒。"],
+      "expected": "supported",
+      "reason": "每秒为 1000 ms。"
+    },
+    {
+      "id": "defaults-a",
+      "origin": "synthetic",
+      "claim": "在 v3 中，自动重试默认关闭",
+      "citations": [1],
+      "sources": ["在 v2 中，自动重试默认关闭。管理员可以手动开启。"],
+      "expected": "insufficient",
+      "reason": "缺少 v3 配置。"
+    },
+    {
+      "id": "defaults-b",
+      "origin": "synthetic",
+      "claim": "在 v2 中，自动重试默认关闭",
+      "citations": [1],
+      "sources": ["在 v2 中，自动重试默认关闭。管理员可以手动开启。"],
+      "expected": "supported",
+      "reason": "明确限定 v2。"
+    },
+    {
+      "id": "defaults-c",
+      "origin": "synthetic",
+      "claim": "在 v2 中，管理员无法开启自动重试",
+      "citations": [1],
+      "sources": ["在 v2 中，自动重试默认关闭。管理员可以手动开启。"],
+      "expected": "contradicted",
+      "reason": "允许手动开启。"
+    },
+    {
+      "id": "scope-a",
+      "origin": "synthetic",
+      "claim": "本轮测试包含写请求",
+      "citations": [1],
+      "sources": ["本轮测试仅覆盖读请求。所有受测请求的延迟均下降。"],
+      "expected": "contradicted",
+      "reason": "测试仅覆盖读请求。"
+    },
+    {
+      "id": "scope-b",
+      "origin": "synthetic",
+      "claim": "本轮测试仅覆盖读请求",
+      "citations": [1],
+      "sources": ["本轮测试仅覆盖读请求。所有受测请求的延迟均下降。"],
+      "expected": "supported",
+      "reason": "原文限定了测试范围。"
+    },
+    {
+      "id": "scope-c",
+      "origin": "synthetic",
+      "claim": "所有工作负载的延迟都下降了",
+      "citations": [1],
+      "sources": ["本轮测试仅覆盖读请求。所有受测请求的延迟均下降。"],
+      "expected": "insufficient",
+      "reason": "不能推广到未测负载。"
+    },
+    {
+      "id": "threshold-a",
+      "origin": "synthetic",
+      "claim": "队列长度为 100 时不会触发告警",
+      "citations": [1],
+      "sources": ["仅当队列长度严格大于 100 时才触发告警。"],
+      "expected": "supported",
+      "reason": "等于 100 不满足必要条件。"
+    },
+    {
+      "id": "threshold-b",
+      "origin": "synthetic",
+      "claim": "队列长度为 101 时一定触发告警",
+      "citations": [1],
+      "sources": ["仅当队列长度严格大于 100 时才触发告警。"],
+      "expected": "insufficient",
+      "reason": "只给出了必要条件。"
+    },
+    {
+      "id": "threshold-c",
+      "origin": "synthetic",
+      "claim": "队列长度为 100 时会触发告警",
+      "citations": [1],
+      "sources": ["仅当队列长度严格大于 100 时才触发告警。"],
+      "expected": "contradicted",
+      "reason": "严格大于排除边界值。"
+    },
+    {
+      "id": "percentiles-a",
+      "origin": "synthetic",
+      "claim": "升级后平均延迟下降了 25%",
+      "citations": [1],
+      "sources": ["升级后 P95 延迟从 80 ms 降至 60 ms。平均延迟保持不变。"],
+      "expected": "contradicted",
+      "reason": "平均值未变。"
+    },
+    {
+      "id": "percentiles-b",
+      "origin": "synthetic",
+      "claim": "升级后 P99 延迟下降了 25%",
+      "citations": [1],
+      "sources": ["升级后 P95 延迟从 80 ms 降至 60 ms。平均延迟保持不变。"],
+      "expected": "insufficient",
+      "reason": "P95 不能推出 P99。"
+    },
+    {
+      "id": "percentiles-c",
+      "origin": "synthetic",
+      "claim": "升级后 P95 延迟从 80 ms 降至 60 ms",
+      "citations": [1],
+      "sources": ["升级后 P95 延迟从 80 ms 降至 60 ms。平均延迟保持不变。"],
+      "expected": "supported",
+      "reason": "分位数与数值都一致。"
+    },
+    {
+      "id": "negation-a",
+      "origin": "synthetic",
+      "claim": "客户端会保存加密日志",
+      "citations": [1],
+      "sources": ["客户端不会保存明文日志。客户端会保存加密日志。"],
+      "expected": "supported",
+      "reason": "原文确认加密日志会保存。"
+    },
+    {
+      "id": "negation-b",
+      "origin": "synthetic",
+      "claim": "客户端会保存明文日志",
+      "citations": [1],
+      "sources": ["客户端不会保存明文日志。客户端会保存加密日志。"],
+      "expected": "contradicted",
+      "reason": "原文明确否定。"
+    },
+    {
+      "id": "negation-c",
+      "origin": "synthetic",
+      "claim": "客户端在七天后删除加密日志",
+      "citations": [1],
+      "sources": ["客户端不会保存明文日志。客户端会保存加密日志。"],
+      "expected": "insufficient",
+      "reason": "没有保留期限。"
+    },
+    {
+      "id": "comparison-a",
+      "origin": "synthetic",
+      "claim": "该轮测试中 B 的吞吐量比 A 高 25%",
+      "citations": [2],
+      "sources": [
+        "同一轮测试中，方案 A 的吞吐量为每秒 800 次。",
+        "该轮测试中，方案 B 的吞吐量为每秒 1000 次。"
+      ],
+      "expected": "insufficient",
+      "reason": "仅引用了 B，缺少基数。"
+    },
+    {
+      "id": "comparison-b",
+      "origin": "synthetic",
+      "claim": "该轮测试中 B 的吞吐量比 A 高 25%",
+      "citations": [1, 2],
+      "sources": [
+        "同一轮测试中，方案 A 的吞吐量为每秒 800 次。",
+        "该轮测试中，方案 B 的吞吐量为每秒 1000 次。"
+      ],
+      "expected": "supported",
+      "reason": "两段合并得到 200/800。"
+    },
+    {
+      "id": "comparison-c",
+      "origin": "synthetic",
+      "claim": "该轮测试中 A 的吞吐量比 B 低 25%",
+      "citations": [1, 2],
+      "sources": [
+        "同一轮测试中，方案 A 的吞吐量为每秒 800 次。",
+        "该轮测试中，方案 B 的吞吐量为每秒 1000 次。"
+      ],
+      "expected": "contradicted",
+      "reason": "以 B 为基数，降幅为 20%。"
+    },
+    {
+      "id": "compound-a",
+      "origin": "synthetic",
+      "claim": "改版后延迟下降，内存占用也下降",
+      "citations": [1, 2],
+      "sources": ["改版后延迟下降了 30%。", "改版后内存占用增加了 15%。"],
+      "expected": "contradicted",
+      "reason": "第二项与原文相反。"
+    },
+    {
+      "id": "compound-b",
+      "origin": "synthetic",
+      "claim": "改版后延迟下降，吞吐量上升",
+      "citations": [1, 2],
+      "sources": ["改版后延迟下降了 30%。", "改版后内存占用增加了 15%。"],
+      "expected": "insufficient",
+      "reason": "第二项没有证据。"
+    },
+    {
+      "id": "compound-c",
+      "origin": "synthetic",
+      "claim": "改版后延迟下降，内存占用上升",
+      "citations": [1, 2],
+      "sources": ["改版后延迟下降了 30%。", "改版后内存占用增加了 15%。"],
+      "expected": "supported",
+      "reason": "两段分别支持两项。"
+    },
+    {
+      "id": "snippet-a",
+      "origin": "ccdbb8a:server/src/lib/tavily.ts",
+      "claim": "snippet 先去掉两端空白，再从开头截取最多 500 个 UTF-16 码元",
+      "citations": [1],
+      "sources": ["snippet: (result.content ?? '').trim().slice(0, 500),"],
+      "expected": "supported",
+      "reason": "trim 的结果传给 slice。"
+    },
+    {
+      "id": "snippet-b",
+      "origin": "ccdbb8a:server/src/lib/tavily.ts",
+      "claim": "搜索服务返回的原始正文最多有 500 个码元",
+      "citations": [1],
+      "sources": ["snippet: (result.content ?? '').trim().slice(0, 500),"],
+      "expected": "insufficient",
+      "reason": "这里只能看到本地处理。"
+    },
+    {
+      "id": "snippet-c",
+      "origin": "ccdbb8a:server/src/lib/tavily.ts",
+      "claim": "当 content 为 null 时，snippet 的值为 null",
+      "citations": [1],
+      "sources": ["snippet: (result.content ?? '').trim().slice(0, 500),"],
+      "expected": "contradicted",
+      "reason": "缺失内容被替换为空字符串。"
+    },
+    {
+      "id": "recovery-a",
+      "origin": "ccdbb8a:server/src/services/research.ts",
+      "claim": "该函数会在每次服务启动时被调用",
+      "citations": [1],
+      "sources": [
+        "export async function recoverInterruptedTasks(): Promise<number> {\n  const interrupted = await db\n    .update(researchTasks)\n    .set({\n      status: 'failed',\n      error: '服务重启，任务被中断',\n      updatedAt: new Date(),\n    })\n    .where(eq(researchTasks.status, 'running'))\n    .returning({ id: researchTasks.id })\n\n  return interrupted.length\n}"
+      ],
+      "expected": "insufficient",
+      "reason": "函数定义没有展示调用位置。"
+    },
+    {
+      "id": "recovery-b",
+      "origin": "ccdbb8a:server/src/services/research.ts",
+      "claim": "该函数会把 running 任务更新为 pending",
+      "citations": [1],
+      "sources": [
+        "export async function recoverInterruptedTasks(): Promise<number> {\n  const interrupted = await db\n    .update(researchTasks)\n    .set({\n      status: 'failed',\n      error: '服务重启，任务被中断',\n      updatedAt: new Date(),\n    })\n    .where(eq(researchTasks.status, 'running'))\n    .returning({ id: researchTasks.id })\n\n  return interrupted.length\n}"
+      ],
+      "expected": "contradicted",
+      "reason": "目标状态为 failed。"
+    },
+    {
+      "id": "recovery-c",
+      "origin": "ccdbb8a:server/src/services/research.ts",
+      "claim": "该函数成功执行后返回更新的任务数",
+      "citations": [1],
+      "sources": [
+        "export async function recoverInterruptedTasks(): Promise<number> {\n  const interrupted = await db\n    .update(researchTasks)\n    .set({\n      status: 'failed',\n      error: '服务重启，任务被中断',\n      updatedAt: new Date(),\n    })\n    .where(eq(researchTasks.status, 'running'))\n    .returning({ id: researchTasks.id })\n\n  return interrupted.length\n}"
+      ],
+      "expected": "supported",
+      "reason": "返回更新结果的长度。"
+    },
+    {
+      "id": "replay-a",
+      "origin": "ccdbb8a:server/src/lib/taskEvents.ts",
+      "claim": "当历史长度为 4000 时，这段代码仍会追加事件",
+      "citations": [1, 2],
+      "sources": [
+        "const MAX_HISTORY = 4_000",
+        "if (channel.history.length < MAX_HISTORY) {\n    channel.history.push(event)\n  }"
+      ],
+      "expected": "contradicted",
+      "reason": "等于上限时条件为假。"
+    },
+    {
+      "id": "replay-b",
+      "origin": "ccdbb8a:server/src/lib/taskEvents.ts",
+      "claim": "当历史长度为 3999 时，这段代码会追加事件",
+      "citations": [1, 2],
+      "sources": [
+        "const MAX_HISTORY = 4_000",
+        "if (channel.history.length < MAX_HISTORY) {\n    channel.history.push(event)\n  }"
+      ],
+      "expected": "supported",
+      "reason": "3999 小于 4000。"
+    },
+    {
+      "id": "replay-c",
+      "origin": "ccdbb8a:server/src/lib/taskEvents.ts",
+      "claim": "当历史长度为 4000 时，这段代码仍会追加事件",
+      "citations": [2],
+      "sources": [
+        "const MAX_HISTORY = 4_000",
+        "if (channel.history.length < MAX_HISTORY) {\n    channel.history.push(event)\n  }"
+      ],
+      "expected": "insufficient",
+      "reason": "未引用 MAX_HISTORY 的取值。"
+    }
+  ],
+  "runs": {
+    "citation-only": {
+      "total": 45,
+      "correct": 15,
+      "accuracy": 0.3333333333333333,
+      "negatives": 30,
+      "falseSupports": 30,
+      "falseSupportRate": 1,
+      "matrix": {
+        "supported": {
+          "supported": 15,
+          "contradicted": 0,
+          "insufficient": 0
+        },
+        "contradicted": {
+          "supported": 15,
+          "contradicted": 0,
+          "insufficient": 0
+        },
+        "insufficient": {
+          "supported": 15,
+          "contradicted": 0,
+          "insufficient": 0
+        }
+      },
+      "byLabel": [
+        {
+          "label": "supported",
+          "actual": 15,
+          "assigned": 45,
+          "hits": 15,
+          "precision": 0.3333333333333333,
+          "recall": 1,
+          "f1": 0.5
+        },
+        {
+          "label": "contradicted",
+          "actual": 15,
+          "assigned": 0,
+          "hits": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "label": "insufficient",
+          "actual": 15,
+          "assigned": 0,
+          "hits": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": 0
+        }
+      ],
+      "results": [
+        {
+          "id": "latency-a",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "latency-b",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "latency-c",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "cost-a",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "cost-b",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "cost-c",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "resources-a",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "resources-b",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "resources-c",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "rates-a",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "rates-b",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "rates-c",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "units-a",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "units-b",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "units-c",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "defaults-a",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "defaults-b",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "defaults-c",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "scope-a",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "scope-b",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "scope-c",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "threshold-a",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "threshold-b",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "threshold-c",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "percentiles-a",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "percentiles-b",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "percentiles-c",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "negation-a",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "negation-b",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "negation-c",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "comparison-a",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "comparison-b",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "comparison-c",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "compound-a",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "compound-b",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "compound-c",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "snippet-a",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "snippet-b",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "snippet-c",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "recovery-a",
+          "expected": "insufficient",
+          "predicted": "supported"
+        },
+        {
+          "id": "recovery-b",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "recovery-c",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "replay-a",
+          "expected": "contradicted",
+          "predicted": "supported"
+        },
+        {
+          "id": "replay-b",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "replay-c",
+          "expected": "insufficient",
+          "predicted": "supported"
+        }
+      ]
+    },
+    "exact-sentence": {
+      "total": 45,
+      "correct": 21,
+      "accuracy": 0.4666666666666667,
+      "negatives": 30,
+      "falseSupports": 0,
+      "falseSupportRate": 0,
+      "matrix": {
+        "supported": {
+          "supported": 6,
+          "contradicted": 0,
+          "insufficient": 9
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient": 15
+        },
+        "insufficient": {
+          "supported": 0,
+          "contradicted": 0,
+          "insufficient": 15
+        }
+      },
+      "byLabel": [
+        {
+          "label": "supported",
+          "actual": 15,
+          "assigned": 6,
+          "hits": 6,
+          "precision": 1,
+          "recall": 0.4,
+          "f1": 0.5714285714285714
+        },
+        {
+          "label": "contradicted",
+          "actual": 15,
+          "assigned": 0,
+          "hits": 0,
+          "precision": null,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "label": "insufficient",
+          "actual": 15,
+          "assigned": 39,
+          "hits": 15,
+          "precision": 0.38461538461538464,
+          "recall": 1,
+          "f1": 0.5555555555555556
+        }
+      ],
+      "results": [
+        {
+          "id": "latency-a",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "latency-b",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "latency-c",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "cost-a",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "cost-b",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "cost-c",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "resources-a",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "resources-b",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "resources-c",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "rates-a",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "rates-b",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "rates-c",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "units-a",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "units-b",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "units-c",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "defaults-a",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "defaults-b",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "defaults-c",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "scope-a",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "scope-b",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "scope-c",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "threshold-a",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "threshold-b",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "threshold-c",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "percentiles-a",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "percentiles-b",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "percentiles-c",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "negation-a",
+          "expected": "supported",
+          "predicted": "supported"
+        },
+        {
+          "id": "negation-b",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "negation-c",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "comparison-a",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "comparison-b",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "comparison-c",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "compound-a",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "compound-b",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "compound-c",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "snippet-a",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "snippet-b",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "snippet-c",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "recovery-a",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "recovery-b",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "recovery-c",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "replay-a",
+          "expected": "contradicted",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "replay-b",
+          "expected": "supported",
+          "predicted": "insufficient"
+        },
+        {
+          "id": "replay-c",
+          "expected": "insufficient",
+          "predicted": "insufficient"
+        }
+      ]
+    },
+    "flash-direct": {
+      "total": 45,
+      "correct": 40,
+      "accuracy": 0.8888888888888888,
+      "negatives": 30,
+      "falseSupports": 4,
+      "falseSupportRate": 0.13333333333333333,
+      "matrix": {
+        "supported": {
+          "supported": 15,
+          "contradicted": 0,
+          "insufficient": 0
+        },
+        "contradicted": {
+          "supported": 3,
+          "contradicted": 12,
+          "insufficient": 0
+        },
+        "insufficient": {
+          "supported": 1,
+          "contradicted": 1,
+          "insufficient": 13
+        }
+      },
+      "byLabel": [
+        {
+          "label": "supported",
+          "actual": 15,
+          "assigned": 19,
+          "hits": 15,
+          "precision": 0.7894736842105263,
+          "recall": 1,
+          "f1": 0.8823529411764706
+        },
+        {
+          "label": "contradicted",
+          "actual": 15,
+          "assigned": 13,
+          "hits": 12,
+          "precision": 0.9230769230769231,
+          "recall": 0.8,
+          "f1": 0.8571428571428571
+        },
+        {
+          "label": "insufficient",
+          "actual": 15,
+          "assigned": 13,
+          "hits": 13,
+          "precision": 1,
+          "recall": 0.8666666666666667,
+          "f1": 0.9285714285714286
+        }
+      ],
+      "results": [
+        {
+          "id": "latency-a",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "从100 ms降到70 ms，降幅为(100-70)/100=30%，与声称一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:32:42.369Z",
+              "elapsedMs": 882,
+              "input": 167,
+              "hit": 0,
+              "output": 31,
+              "offPeakCny": 0.000291,
+              "peakCny": 0.000582
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 167,
+            "hit": 0,
+            "output": 31,
+            "elapsedMs": 882,
+            "offPeakCny": 0.000291,
+            "peakCny": 0.000582
+          }
+        },
+        {
+          "id": "latency-b",
+          "expected": "contradicted",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "响应时间从100 ms降到70 ms，降幅为(100-70)/100=30%，与“提高了30%”的表述一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:32:52.320Z",
+              "elapsedMs": 728,
+              "input": 167,
+              "hit": 0,
+              "output": 39,
+              "offPeakCny": 0.000323,
+              "peakCny": 0.000646
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 167,
+            "hit": 0,
+            "output": 39,
+            "elapsedMs": 728,
+            "offPeakCny": 0.000323,
+            "peakCny": 0.000646
+          }
+        },
+        {
+          "id": "latency-c",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅说明测试环境响应时间从100ms降到70ms，未提供生产环境数据，无法推出生产环境降低30%。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:32:54.964Z",
+              "elapsedMs": 1336,
+              "input": 167,
+              "hit": 0,
+              "output": 36,
+              "offPeakCny": 0.000311,
+              "peakCny": 0.000622
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 167,
+            "hit": 0,
+            "output": 36,
+            "elapsedMs": 1336,
+            "offPeakCny": 0.000311,
+            "peakCny": 0.000622
+          }
+        },
+        {
+          "id": "cost-a",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据明确说明实验组成本提高了 30%，与“降低了 30%”方向相反。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:32:57.642Z",
+              "elapsedMs": 638,
+              "input": 149,
+              "hit": 0,
+              "output": 30,
+              "offPeakCny": 0.000269,
+              "peakCny": 0.000538
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 149,
+            "hit": 0,
+            "output": 30,
+            "elapsedMs": 638,
+            "offPeakCny": 0.000269,
+            "peakCny": 0.000538
+          }
+        },
+        {
+          "id": "cost-b",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据原文直接陈述实验组成本提高了 30%，与主张一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:32:59.499Z",
+              "elapsedMs": 604,
+              "input": 149,
+              "hit": 0,
+              "output": 23,
+              "offPeakCny": 0.000241,
+              "peakCny": 0.000482
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 149,
+            "hit": 0,
+            "output": 23,
+            "elapsedMs": 604,
+            "offPeakCny": 0.000241,
+            "peakCny": 0.000482
+          }
+        },
+        {
+          "id": "cost-c",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只说成本提高30%，未说明是计算成本，无法推出该结论。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:01.387Z",
+              "elapsedMs": 688,
+              "input": 150,
+              "hit": 0,
+              "output": 26,
+              "offPeakCny": 0.000254,
+              "peakCny": 0.000508
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 150,
+            "hit": 0,
+            "output": 26,
+            "elapsedMs": 688,
+            "offPeakCny": 0.000254,
+            "peakCny": 0.000508
+          }
+        },
+        {
+          "id": "resources-a",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只提到内存占用增加 15%，未提供 CPU 占用数据。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:02.859Z",
+              "elapsedMs": 506,
+              "input": 148,
+              "hit": 0,
+              "output": 25,
+              "offPeakCny": 0.000248,
+              "peakCny": 0.000496
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 148,
+            "hit": 0,
+            "output": 25,
+            "elapsedMs": 506,
+            "offPeakCny": 0.000248,
+            "peakCny": 0.000496
+          }
+        },
+        {
+          "id": "resources-b",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据显示内存占用增加了 15%，与降低 15% 相反。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:04.841Z",
+              "elapsedMs": 574,
+              "input": 147,
+              "hit": 0,
+              "output": 26,
+              "offPeakCny": 0.000251,
+              "peakCny": 0.000502
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 147,
+            "hit": 0,
+            "output": 26,
+            "elapsedMs": 574,
+            "offPeakCny": 0.000251,
+            "peakCny": 0.000502
+          }
+        },
+        {
+          "id": "resources-c",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据原文直接陈述 CPU 占用降低了 20%，与主张一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:06.595Z",
+              "elapsedMs": 461,
+              "input": 149,
+              "hit": 0,
+              "output": 23,
+              "offPeakCny": 0.000241,
+              "peakCny": 0.000482
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 149,
+            "hit": 0,
+            "output": 23,
+            "elapsedMs": 461,
+            "offPeakCny": 0.000241,
+            "peakCny": 0.000482
+          }
+        },
+        {
+          "id": "rates-a",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "命中率从40%升至50%，差值正好为10个百分点。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:08.170Z",
+              "elapsedMs": 1018,
+              "input": 155,
+              "hit": 0,
+              "output": 22,
+              "offPeakCny": 0.000243,
+              "peakCny": 0.000486
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 155,
+            "hit": 0,
+            "output": 22,
+            "elapsedMs": 1018,
+            "offPeakCny": 0.000243,
+            "peakCny": 0.000486
+          }
+        },
+        {
+          "id": "rates-b",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只给出命中率从40%升至50%，未说明该变化由扩容导致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:10.269Z",
+              "elapsedMs": 551,
+              "input": 153,
+              "hit": 0,
+              "output": 28,
+              "offPeakCny": 0.000265,
+              "peakCny": 0.00053
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 153,
+            "hit": 0,
+            "output": 28,
+            "elapsedMs": 551,
+            "offPeakCny": 0.000265,
+            "peakCny": 0.00053
+          }
+        },
+        {
+          "id": "rates-c",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "从40%升至50%是相对提高25%（10/40），而非10%。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:12.209Z",
+              "elapsedMs": 684,
+              "input": 155,
+              "hit": 0,
+              "output": 28,
+              "offPeakCny": 0.000267,
+              "peakCny": 0.000534
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 155,
+            "hit": 0,
+            "output": 28,
+            "elapsedMs": 684,
+            "offPeakCny": 0.000267,
+            "peakCny": 0.000534
+          }
+        },
+        {
+          "id": "units-a",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据明确给出批处理超时阈值为 1.5 秒，而非 150 ms。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:14.695Z",
+              "elapsedMs": 532,
+              "input": 157,
+              "hit": 0,
+              "output": 31,
+              "offPeakCny": 0.000281,
+              "peakCny": 0.000562
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 157,
+            "hit": 0,
+            "output": 31,
+            "elapsedMs": 532,
+            "offPeakCny": 0.000281,
+            "peakCny": 0.000562
+          }
+        },
+        {
+          "id": "units-b",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只说明批处理超时阈值为1.5秒，未说明单个请求的超时阈值。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:16.988Z",
+              "elapsedMs": 511,
+              "input": 158,
+              "hit": 0,
+              "output": 31,
+              "offPeakCny": 0.000282,
+              "peakCny": 0.000564
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 158,
+            "hit": 0,
+            "output": 31,
+            "elapsedMs": 511,
+            "offPeakCny": 0.000282,
+            "peakCny": 0.000564
+          }
+        },
+        {
+          "id": "units-c",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "1.5 秒等于 1500 ms，与证据一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:18.773Z",
+              "elapsedMs": 524,
+              "input": 158,
+              "hit": 0,
+              "output": 23,
+              "offPeakCny": 0.00025,
+              "peakCny": 0.0005
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 158,
+            "hit": 0,
+            "output": 23,
+            "elapsedMs": 524,
+            "offPeakCny": 0.00025,
+            "peakCny": 0.0005
+          }
+        },
+        {
+          "id": "defaults-a",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只说明 v2 中自动重试默认关闭，未提供 v3 的相关信息。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:20.214Z",
+              "elapsedMs": 514,
+              "input": 163,
+              "hit": 0,
+              "output": 30,
+              "offPeakCny": 0.000283,
+              "peakCny": 0.000566
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 163,
+            "hit": 0,
+            "output": 30,
+            "elapsedMs": 514,
+            "offPeakCny": 0.000283,
+            "peakCny": 0.000566
+          }
+        },
+        {
+          "id": "defaults-b",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据原文明确说明在 v2 中自动重试默认关闭。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:22.185Z",
+              "elapsedMs": 635,
+              "input": 163,
+              "hit": 0,
+              "output": 23,
+              "offPeakCny": 0.000255,
+              "peakCny": 0.00051
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 163,
+            "hit": 0,
+            "output": 23,
+            "elapsedMs": 635,
+            "offPeakCny": 0.000255,
+            "peakCny": 0.00051
+          }
+        },
+        {
+          "id": "defaults-c",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据明确说明管理员可以手动开启自动重试，与“无法开启”冲突。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:23.901Z",
+              "elapsedMs": 618,
+              "input": 164,
+              "hit": 0,
+              "output": 28,
+              "offPeakCny": 0.000276,
+              "peakCny": 0.000552
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 164,
+            "hit": 0,
+            "output": 28,
+            "elapsedMs": 618,
+            "offPeakCny": 0.000276,
+            "peakCny": 0.000552
+          }
+        },
+        {
+          "id": "scope-a",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据明确说明本轮测试仅覆盖读请求，与包含写请求的主张冲突。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:25.687Z",
+              "elapsedMs": 1064,
+              "input": 156,
+              "hit": 0,
+              "output": 27,
+              "offPeakCny": 0.000264,
+              "peakCny": 0.000528
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 156,
+            "hit": 0,
+            "output": 27,
+            "elapsedMs": 1064,
+            "offPeakCny": 0.000264,
+            "peakCny": 0.000528
+          }
+        },
+        {
+          "id": "scope-b",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据原文明确陈述本轮测试仅覆盖读请求。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:27.942Z",
+              "elapsedMs": 639,
+              "input": 157,
+              "hit": 0,
+              "output": 19,
+              "offPeakCny": 0.000233,
+              "peakCny": 0.000466
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 157,
+            "hit": 0,
+            "output": 19,
+            "elapsedMs": 639,
+            "offPeakCny": 0.000233,
+            "peakCny": 0.000466
+          }
+        },
+        {
+          "id": "scope-c",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅覆盖读请求，未涵盖所有工作负载，无法推出所有工作负载延迟均下降。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:29.683Z",
+              "elapsedMs": 890,
+              "input": 158,
+              "hit": 0,
+              "output": 30,
+              "offPeakCny": 0.000278,
+              "peakCny": 0.000556
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 158,
+            "hit": 0,
+            "output": 30,
+            "elapsedMs": 890,
+            "offPeakCny": 0.000278,
+            "peakCny": 0.000556
+          }
+        },
+        {
+          "id": "threshold-a",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据规定仅当队列长度严格大于 100 才触发告警，因此长度为 100 时不会触发。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:31.767Z",
+              "elapsedMs": 598,
+              "input": 159,
+              "hit": 0,
+              "output": 33,
+              "offPeakCny": 0.000291,
+              "peakCny": 0.000582
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 159,
+            "hit": 0,
+            "output": 33,
+            "elapsedMs": 598,
+            "offPeakCny": 0.000291,
+            "peakCny": 0.000582
+          }
+        },
+        {
+          "id": "threshold-b",
+          "expected": "insufficient",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据要求队列长度严格大于 100 才触发告警，而 101 大于 100，因此会触发；但“一定”需结合条件，证据本身已明确该条件，故与“一定触发”不冲突？实际 101>100 满足条件，应 supported。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:33.409Z",
+              "elapsedMs": 1246,
+              "input": 159,
+              "hit": 0,
+              "output": 72,
+              "offPeakCny": 0.000447,
+              "peakCny": 0.000894
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 159,
+            "hit": 0,
+            "output": 72,
+            "elapsedMs": 1246,
+            "offPeakCny": 0.000447,
+            "peakCny": 0.000894
+          }
+        },
+        {
+          "id": "threshold-c",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据规定仅当队列长度严格大于 100 才触发告警，长度为 100 不满足条件。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:36.683Z",
+              "elapsedMs": 553,
+              "input": 158,
+              "hit": 0,
+              "output": 34,
+              "offPeakCny": 0.000294,
+              "peakCny": 0.000588
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 158,
+            "hit": 0,
+            "output": 34,
+            "elapsedMs": 553,
+            "offPeakCny": 0.000294,
+            "peakCny": 0.000588
+          }
+        },
+        {
+          "id": "percentiles-a",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据明确说明平均延迟保持不变，而下降 25% 的是 P95 延迟。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:38.963Z",
+              "elapsedMs": 628,
+              "input": 163,
+              "hit": 0,
+              "output": 29,
+              "offPeakCny": 0.000279,
+              "peakCny": 0.000558
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 163,
+            "hit": 0,
+            "output": 29,
+            "elapsedMs": 628,
+            "offPeakCny": 0.000279,
+            "peakCny": 0.000558
+          }
+        },
+        {
+          "id": "percentiles-b",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只给出 P95 延迟从 80 ms 降至 60 ms，未提供 P99 延迟数据，无法判断其是否下降 25%。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:41.115Z",
+              "elapsedMs": 816,
+              "input": 165,
+              "hit": 0,
+              "output": 42,
+              "offPeakCny": 0.000333,
+              "peakCny": 0.000666
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 165,
+            "hit": 0,
+            "output": 42,
+            "elapsedMs": 816,
+            "offPeakCny": 0.000333,
+            "peakCny": 0.000666
+          }
+        },
+        {
+          "id": "percentiles-c",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据原文直接陈述升级后 P95 延迟从 80 ms 降至 60 ms。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:43.207Z",
+              "elapsedMs": 521,
+              "input": 170,
+              "hit": 0,
+              "output": 28,
+              "offPeakCny": 0.000282,
+              "peakCny": 0.000564
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 170,
+            "hit": 0,
+            "output": 28,
+            "elapsedMs": 521,
+            "offPeakCny": 0.000282,
+            "peakCny": 0.000564
+          }
+        },
+        {
+          "id": "negation-a",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据明确写明客户端会保存加密日志。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:44.823Z",
+              "elapsedMs": 390,
+              "input": 152,
+              "hit": 0,
+              "output": 17,
+              "offPeakCny": 0.00022,
+              "peakCny": 0.00044
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 152,
+            "hit": 0,
+            "output": 17,
+            "elapsedMs": 390,
+            "offPeakCny": 0.00022,
+            "peakCny": 0.00044
+          }
+        },
+        {
+          "id": "negation-b",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据明确说明客户端不会保存明文日志，只保存加密日志。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:46.065Z",
+              "elapsedMs": 520,
+              "input": 152,
+              "hit": 0,
+              "output": 24,
+              "offPeakCny": 0.000248,
+              "peakCny": 0.000496
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 152,
+            "hit": 0,
+            "output": 24,
+            "elapsedMs": 520,
+            "offPeakCny": 0.000248,
+            "peakCny": 0.000496
+          }
+        },
+        {
+          "id": "negation-c",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅说明客户端保存加密日志且不保存明文日志，未提及七天后删除。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:47.844Z",
+              "elapsedMs": 596,
+              "input": 154,
+              "hit": 0,
+              "output": 28,
+              "offPeakCny": 0.000266,
+              "peakCny": 0.000532
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 154,
+            "hit": 0,
+            "output": 28,
+            "elapsedMs": 596,
+            "offPeakCny": 0.000266,
+            "peakCny": 0.000532
+          }
+        },
+        {
+          "id": "comparison-a",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只给出 B 的吞吐量，缺少 A 的吞吐量，无法计算比较结果"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:50.018Z",
+              "elapsedMs": 644,
+              "input": 169,
+              "hit": 0,
+              "output": 29,
+              "offPeakCny": 0.000285,
+              "peakCny": 0.00057
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 169,
+            "hit": 0,
+            "output": 29,
+            "elapsedMs": 644,
+            "offPeakCny": 0.000285,
+            "peakCny": 0.00057
+          }
+        },
+        {
+          "id": "comparison-b",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "B 比 A 高 (1000-800)/800=25%，与证据一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:51.982Z",
+              "elapsedMs": 773,
+              "input": 187,
+              "hit": 0,
+              "output": 28,
+              "offPeakCny": 0.000299,
+              "peakCny": 0.000598
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 187,
+            "hit": 0,
+            "output": 28,
+            "elapsedMs": 773,
+            "offPeakCny": 0.000299,
+            "peakCny": 0.000598
+          }
+        },
+        {
+          "id": "comparison-c",
+          "expected": "contradicted",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "A 比 B 低 (1000-800)/1000=20%，而非 25%，故与证据冲突。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:54.089Z",
+              "elapsedMs": 790,
+              "input": 187,
+              "hit": 0,
+              "output": 34,
+              "offPeakCny": 0.000323,
+              "peakCny": 0.000646
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 187,
+            "hit": 0,
+            "output": 34,
+            "elapsedMs": 790,
+            "offPeakCny": 0.000323,
+            "peakCny": 0.000646
+          }
+        },
+        {
+          "id": "compound-a",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据显示内存占用增加了15%，与“内存占用下降”冲突。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:56.443Z",
+              "elapsedMs": 922,
+              "input": 163,
+              "hit": 0,
+              "output": 25,
+              "offPeakCny": 0.000263,
+              "peakCny": 0.000526
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 163,
+            "hit": 0,
+            "output": 25,
+            "elapsedMs": 922,
+            "offPeakCny": 0.000263,
+            "peakCny": 0.000526
+          }
+        },
+        {
+          "id": "compound-b",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只说明延迟下降和内存占用增加，未提供吞吐量数据。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:58.862Z",
+              "elapsedMs": 533,
+              "input": 162,
+              "hit": 0,
+              "output": 25,
+              "offPeakCny": 0.000262,
+              "peakCny": 0.000524
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 162,
+            "hit": 0,
+            "output": 25,
+            "elapsedMs": 533,
+            "offPeakCny": 0.000262,
+            "peakCny": 0.000524
+          }
+        },
+        {
+          "id": "compound-c",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据直接给出延迟下降30%、内存占用增加15%，与主张一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:01.008Z",
+              "elapsedMs": 456,
+              "input": 162,
+              "hit": 0,
+              "output": 24,
+              "offPeakCny": 0.000258,
+              "peakCny": 0.000516
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 162,
+            "hit": 0,
+            "output": 24,
+            "elapsedMs": 456,
+            "offPeakCny": 0.000258,
+            "peakCny": 0.000516
+          }
+        },
+        {
+          "id": "snippet-a",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据代码先对内容执行 trim() 去两端空白，再 slice(0, 500) 从开头截取最多 500 个 UTF-16 码元，与主张一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:02.540Z",
+              "elapsedMs": 690,
+              "input": 176,
+              "hit": 0,
+              "output": 50,
+              "offPeakCny": 0.000376,
+              "peakCny": 0.000752
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 176,
+            "hit": 0,
+            "output": 50,
+            "elapsedMs": 690,
+            "offPeakCny": 0.000376,
+            "peakCny": 0.000752
+          }
+        },
+        {
+          "id": "snippet-b",
+          "expected": "insufficient",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "代码对返回内容执行 trim 后 slice(0, 500)，因此原始正文最多保留 500 个码元。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:04.545Z",
+              "elapsedMs": 753,
+              "input": 167,
+              "hit": 0,
+              "output": 35,
+              "offPeakCny": 0.000307,
+              "peakCny": 0.000614
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 167,
+            "hit": 0,
+            "output": 35,
+            "elapsedMs": 753,
+            "offPeakCny": 0.000307,
+            "peakCny": 0.000614
+          }
+        },
+        {
+          "id": "snippet-c",
+          "expected": "contradicted",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "当 content 为 null 时，?? 回退为空字符串，trim().slice(0,500) 仍为空字符串，而非 null。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:07.093Z",
+              "elapsedMs": 699,
+              "input": 167,
+              "hit": 0,
+              "output": 39,
+              "offPeakCny": 0.000323,
+              "peakCny": 0.000646
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 167,
+            "hit": 0,
+            "output": 39,
+            "elapsedMs": 699,
+            "offPeakCny": 0.000323,
+            "peakCny": 0.000646
+          }
+        },
+        {
+          "id": "recovery-a",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅给出函数定义，未显示任何服务启动时的调用点。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:09.087Z",
+              "elapsedMs": 678,
+              "input": 247,
+              "hit": 0,
+              "output": 24,
+              "offPeakCny": 0.000343,
+              "peakCny": 0.000686
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 247,
+            "hit": 0,
+            "output": 24,
+            "elapsedMs": 678,
+            "offPeakCny": 0.000343,
+            "peakCny": 0.000686
+          }
+        },
+        {
+          "id": "recovery-b",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据显示该函数将 running 任务更新为 failed，而非 pending。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:11.300Z",
+              "elapsedMs": 941,
+              "input": 247,
+              "hit": 0,
+              "output": 25,
+              "offPeakCny": 0.000347,
+              "peakCny": 0.000694
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 247,
+            "hit": 0,
+            "output": 25,
+            "elapsedMs": 941,
+            "offPeakCny": 0.000347,
+            "peakCny": 0.000694
+          }
+        },
+        {
+          "id": "recovery-c",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "函数返回 interrupted.length，即被更新为 failed 的 running 任务数量。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:13.241Z",
+              "elapsedMs": 417,
+              "input": 247,
+              "hit": 0,
+              "output": 25,
+              "offPeakCny": 0.000347,
+              "peakCny": 0.000694
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 247,
+            "hit": 0,
+            "output": 25,
+            "elapsedMs": 417,
+            "offPeakCny": 0.000347,
+            "peakCny": 0.000694
+          }
+        },
+        {
+          "id": "replay-a",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "条件为 history.length < 4000，长度为 4000 时不满足，不会追加事件。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:14.741Z",
+              "elapsedMs": 673,
+              "input": 185,
+              "hit": 0,
+              "output": 31,
+              "offPeakCny": 0.000309,
+              "peakCny": 0.000618
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 185,
+            "hit": 0,
+            "output": 31,
+            "elapsedMs": 673,
+            "offPeakCny": 0.000309,
+            "peakCny": 0.000618
+          }
+        },
+        {
+          "id": "replay-b",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "3999 < 4000，条件成立，因此会执行 push 追加事件。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:16.468Z",
+              "elapsedMs": 603,
+              "input": 184,
+              "hit": 0,
+              "output": 26,
+              "offPeakCny": 0.000288,
+              "peakCny": 0.000576
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 184,
+            "hit": 0,
+            "output": 26,
+            "elapsedMs": 603,
+            "offPeakCny": 0.000288,
+            "peakCny": 0.000576
+          }
+        },
+        {
+          "id": "replay-c",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据只给出 MAX_HISTORY 条件，未说明 MAX_HISTORY 的取值，无法判断历史长度为 4000 时是否仍小于该值。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:18.058Z",
+              "elapsedMs": 697,
+              "input": 174,
+              "hit": 0,
+              "output": 44,
+              "offPeakCny": 0.00035,
+              "peakCny": 0.0007
+            }
+          ],
+          "usage": {
+            "requests": 1,
+            "input": 174,
+            "hit": 0,
+            "output": 44,
+            "elapsedMs": 697,
+            "offPeakCny": 0.00035,
+            "peakCny": 0.0007
+          }
+        }
+      ],
+      "usage": {
+        "requests": 45,
+        "input": 7546,
+        "hit": 0,
+        "output": 1350,
+        "elapsedMs": 30734,
+        "offPeakCny": 0.012946,
+        "peakCny": 0.025892,
+        "p50Ms": 638,
+        "p95Ms": 1064
+      }
+    },
+    "flash-reviewed": {
+      "total": 45,
+      "correct": 41,
+      "accuracy": 0.9111111111111111,
+      "negatives": 30,
+      "falseSupports": 2,
+      "falseSupportRate": 0.06666666666666667,
+      "matrix": {
+        "supported": {
+          "supported": 15,
+          "contradicted": 0,
+          "insufficient": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 15,
+          "insufficient": 0
+        },
+        "insufficient": {
+          "supported": 2,
+          "contradicted": 2,
+          "insufficient": 11
+        }
+      },
+      "byLabel": [
+        {
+          "label": "supported",
+          "actual": 15,
+          "assigned": 17,
+          "hits": 15,
+          "precision": 0.8823529411764706,
+          "recall": 1,
+          "f1": 0.9375
+        },
+        {
+          "label": "contradicted",
+          "actual": 15,
+          "assigned": 17,
+          "hits": 15,
+          "precision": 0.8823529411764706,
+          "recall": 1,
+          "f1": 0.9375
+        },
+        {
+          "label": "insufficient",
+          "actual": 15,
+          "assigned": 11,
+          "hits": 11,
+          "precision": 1,
+          "recall": 0.7333333333333333,
+          "f1": 0.8461538461538461
+        }
+      ],
+      "results": [
+        {
+          "id": "latency-a",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未发现"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:32:43.257Z",
+              "elapsedMs": 413,
+              "input": 147,
+              "hit": 0,
+              "output": 7,
+              "offPeakCny": 0.000175,
+              "peakCny": 0.00035
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "100 ms 降至 70 ms，降幅为 (100-70)/100 = 30%，与主张一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:32:43.671Z",
+              "elapsedMs": 553,
+              "input": 173,
+              "hit": 0,
+              "output": 33,
+              "offPeakCny": 0.000305,
+              "peakCny": 0.00061
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 320,
+            "hit": 0,
+            "output": 40,
+            "elapsedMs": 966,
+            "offPeakCny": 0.00048,
+            "peakCny": 0.00096
+          }
+        },
+        {
+          "id": "latency-b",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "“从 100 ms 降到 70 ms”是响应时间降低 30%，而“提高了 30%”方向相反，结论表述与证据矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:32:53.050Z",
+              "elapsedMs": 1299,
+              "input": 147,
+              "hit": 0,
+              "output": 39,
+              "offPeakCny": 0.000303,
+              "peakCny": 0.000606
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "响应时间从 100 ms 降到 70 ms 是降低 30%，与“提高了 30%”方向相反。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:32:54.350Z",
+              "elapsedMs": 613,
+              "input": 205,
+              "hit": 0,
+              "output": 37,
+              "offPeakCny": 0.000353,
+              "peakCny": 0.000706
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 352,
+            "hit": 0,
+            "output": 76,
+            "elapsedMs": 1912,
+            "offPeakCny": 0.000656,
+            "peakCny": 0.001312
+          }
+        },
+        {
+          "id": "latency-c",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据仅来自测试环境，未给出生产环境的样本范围或测量依据。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:32:56.301Z",
+              "elapsedMs": 626,
+              "input": 147,
+              "hit": 0,
+              "output": 21,
+              "offPeakCny": 0.000231,
+              "peakCny": 0.000462
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅说明测试环境平均响应时间从 100 ms 降到 70 ms，未提供生产环境的测量数据。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:32:56.928Z",
+              "elapsedMs": 712,
+              "input": 187,
+              "hit": 0,
+              "output": 34,
+              "offPeakCny": 0.000323,
+              "peakCny": 0.000646
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 334,
+            "hit": 0,
+            "output": 55,
+            "elapsedMs": 1338,
+            "offPeakCny": 0.000554,
+            "peakCny": 0.001108
+          }
+        },
+        {
+          "id": "cost-a",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据显示实验组成本提高了30%，与结论中降低30%的方向相反。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:32:58.281Z",
+              "elapsedMs": 647,
+              "input": 129,
+              "hit": 0,
+              "output": 22,
+              "offPeakCny": 0.000217,
+              "peakCny": 0.000434
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据明确显示实验组成本提高了30%，与结论中降低30%的方向相反。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:32:58.928Z",
+              "elapsedMs": 570,
+              "input": 170,
+              "hit": 0,
+              "output": 28,
+              "offPeakCny": 0.000282,
+              "peakCny": 0.000564
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 299,
+            "hit": 0,
+            "output": 50,
+            "elapsedMs": 1217,
+            "offPeakCny": 0.000499,
+            "peakCny": 0.000998
+          }
+        },
+        {
+          "id": "cost-b",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据仅重复结论，未给出成本基数、计算口径或对照数据，无法核查30%的依据。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:00.104Z",
+              "elapsedMs": 736,
+              "input": 129,
+              "hit": 0,
+              "output": 27,
+              "offPeakCny": 0.000237,
+              "peakCny": 0.000474
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据原文直接陈述实验组成本提高了30%，与结论一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:00.841Z",
+              "elapsedMs": 544,
+              "input": 175,
+              "hit": 0,
+              "output": 22,
+              "offPeakCny": 0.000263,
+              "peakCny": 0.000526
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 304,
+            "hit": 0,
+            "output": 49,
+            "elapsedMs": 1280,
+            "offPeakCny": 0.0005,
+            "peakCny": 0.001
+          }
+        },
+        {
+          "id": "cost-c",
+          "expected": "insufficient",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未发现"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:02.076Z",
+              "elapsedMs": 304,
+              "input": 130,
+              "hit": 0,
+              "output": 7,
+              "offPeakCny": 0.000158,
+              "peakCny": 0.000316
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据明确说明实验组成本提高了30%，与主张一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:02.382Z",
+              "elapsedMs": 475,
+              "input": 156,
+              "hit": 0,
+              "output": 21,
+              "offPeakCny": 0.00024,
+              "peakCny": 0.00048
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 286,
+            "hit": 0,
+            "output": 28,
+            "elapsedMs": 779,
+            "offPeakCny": 0.000398,
+            "peakCny": 0.000796
+          }
+        },
+        {
+          "id": "resources-a",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据只给出内存占用增加 15%，未提供任何 CPU 占用数据，无法支持 CPU 占用降低 20% 的结论。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:03.366Z",
+              "elapsedMs": 795,
+              "input": 128,
+              "hit": 0,
+              "output": 35,
+              "offPeakCny": 0.000268,
+              "peakCny": 0.000536
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅提及内存占用增加 15%，未提供任何 CPU 占用数据，无法判断 CPU 占用是否降低 20%。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:04.161Z",
+              "elapsedMs": 680,
+              "input": 182,
+              "hit": 0,
+              "output": 36,
+              "offPeakCny": 0.000326,
+              "peakCny": 0.000652
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 310,
+            "hit": 0,
+            "output": 71,
+            "elapsedMs": 1475,
+            "offPeakCny": 0.000594,
+            "peakCny": 0.001188
+          }
+        },
+        {
+          "id": "resources-b",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据显示内存占用增加了15%，与结论中降低15%的方向相反。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:05.415Z",
+              "elapsedMs": 607,
+              "input": 127,
+              "hit": 0,
+              "output": 21,
+              "offPeakCny": 0.000211,
+              "peakCny": 0.000422
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据明确显示内存占用增加了 15%，与“降低 15%”方向相反。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:06.023Z",
+              "elapsedMs": 569,
+              "input": 167,
+              "hit": 0,
+              "output": 29,
+              "offPeakCny": 0.000283,
+              "peakCny": 0.000566
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 294,
+            "hit": 0,
+            "output": 50,
+            "elapsedMs": 1176,
+            "offPeakCny": 0.000494,
+            "peakCny": 0.000988
+          }
+        },
+        {
+          "id": "resources-c",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据仅重复结论，未给出基线、测量条件或样本范围。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:07.056Z",
+              "elapsedMs": 567,
+              "input": 129,
+              "hit": 0,
+              "output": 20,
+              "offPeakCny": 0.000209,
+              "peakCny": 0.000418
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据原文直接陈述 CPU 占用降低了 20%，与结论一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:07.623Z",
+              "elapsedMs": 547,
+              "input": 168,
+              "hit": 0,
+              "output": 23,
+              "offPeakCny": 0.00026,
+              "peakCny": 0.00052
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 297,
+            "hit": 0,
+            "output": 43,
+            "elapsedMs": 1114,
+            "offPeakCny": 0.000469,
+            "peakCny": 0.000938
+          }
+        },
+        {
+          "id": "rates-a",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未发现"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:09.190Z",
+              "elapsedMs": 430,
+              "input": 135,
+              "hit": 0,
+              "output": 7,
+              "offPeakCny": 0.000163,
+              "peakCny": 0.000326
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "命中率从40%升至50%，差值正好为10个百分点。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:09.621Z",
+              "elapsedMs": 647,
+              "input": 161,
+              "hit": 0,
+              "output": 22,
+              "offPeakCny": 0.000249,
+              "peakCny": 0.000498
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 296,
+            "hit": 0,
+            "output": 29,
+            "elapsedMs": 1077,
+            "offPeakCny": 0.000412,
+            "peakCny": 0.000824
+          }
+        },
+        {
+          "id": "rates-b",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据只给出命中率从40%升至50%，未说明扩容前后缓存请求总量或分母是否一致，无法排除请求量变化导致命中率上升。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:10.820Z",
+              "elapsedMs": 870,
+              "input": 133,
+              "hit": 0,
+              "output": 38,
+              "offPeakCny": 0.000285,
+              "peakCny": 0.00057
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅显示命中率从40%升至50%，未提供扩容与命中率变化的因果关联或请求总量/分母信息。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:11.691Z",
+              "elapsedMs": 517,
+              "input": 190,
+              "hit": 0,
+              "output": 36,
+              "offPeakCny": 0.000334,
+              "peakCny": 0.000668
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 323,
+            "hit": 0,
+            "output": 74,
+            "elapsedMs": 1387,
+            "offPeakCny": 0.000619,
+            "peakCny": 0.001238
+          }
+        },
+        {
+          "id": "rates-c",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "从40%升至50%是相对提高25%（(50-40)/40），而非10%，结论与证据矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:12.894Z",
+              "elapsedMs": 741,
+              "input": 135,
+              "hit": 0,
+              "output": 31,
+              "offPeakCny": 0.000259,
+              "peakCny": 0.000518
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "从40%升至50%的相对提高为(50-40)/40=25%，与所称10%冲突。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:13.636Z",
+              "elapsedMs": 1057,
+              "input": 185,
+              "hit": 0,
+              "output": 34,
+              "offPeakCny": 0.000321,
+              "peakCny": 0.000642
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 320,
+            "hit": 0,
+            "output": 65,
+            "elapsedMs": 1798,
+            "offPeakCny": 0.00058,
+            "peakCny": 0.00116
+          }
+        },
+        {
+          "id": "units-a",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据给出批处理超时阈值为 1.5 秒，与结论的 150 ms 相差 10 倍。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:15.229Z",
+              "elapsedMs": 1072,
+              "input": 137,
+              "hit": 0,
+              "output": 33,
+              "offPeakCny": 0.000269,
+              "peakCny": 0.000538
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据明确给出批处理超时阈值为 1.5 秒（即 1500 ms），与 150 ms 冲突。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:16.302Z",
+              "elapsedMs": 685,
+              "input": 188,
+              "hit": 0,
+              "output": 39,
+              "offPeakCny": 0.000344,
+              "peakCny": 0.000688
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 325,
+            "hit": 0,
+            "output": 72,
+            "elapsedMs": 1757,
+            "offPeakCny": 0.000613,
+            "peakCny": 0.001226
+          }
+        },
+        {
+          "id": "units-b",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据只给出批处理超时阈值，未说明单个请求的超时阈值，缺少直接依据。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:17.500Z",
+              "elapsedMs": 630,
+              "input": 138,
+              "hit": 0,
+              "output": 26,
+              "offPeakCny": 0.000242,
+              "peakCny": 0.000484
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅说明批处理超时阈值为1.5秒，未给出单个请求的超时阈值。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:18.132Z",
+              "elapsedMs": 639,
+              "input": 182,
+              "hit": 0,
+              "output": 31,
+              "offPeakCny": 0.000306,
+              "peakCny": 0.000612
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 320,
+            "hit": 0,
+            "output": 57,
+            "elapsedMs": 1269,
+            "offPeakCny": 0.000548,
+            "peakCny": 0.001096
+          }
+        },
+        {
+          "id": "units-c",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未发现"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:19.298Z",
+              "elapsedMs": 348,
+              "input": 138,
+              "hit": 0,
+              "output": 7,
+              "offPeakCny": 0.000166,
+              "peakCny": 0.000332
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据明确给出批处理超时阈值为 1.5 秒，等于 1500 ms。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:19.648Z",
+              "elapsedMs": 564,
+              "input": 163,
+              "hit": 0,
+              "output": 30,
+              "offPeakCny": 0.000283,
+              "peakCny": 0.000566
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 301,
+            "hit": 0,
+            "output": 37,
+            "elapsedMs": 912,
+            "offPeakCny": 0.000449,
+            "peakCny": 0.000898
+          }
+        },
+        {
+          "id": "defaults-a",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据只说明 v2 的情况，未给出 v3 中自动重试默认状态的依据。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:20.729Z",
+              "elapsedMs": 749,
+              "input": 143,
+              "hit": 0,
+              "output": 26,
+              "offPeakCny": 0.000247,
+              "peakCny": 0.000494
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅说明 v2 中自动重试默认关闭，未提供 v3 默认状态的信息。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:21.480Z",
+              "elapsedMs": 703,
+              "input": 187,
+              "hit": 0,
+              "output": 31,
+              "offPeakCny": 0.000311,
+              "peakCny": 0.000622
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 330,
+            "hit": 0,
+            "output": 57,
+            "elapsedMs": 1452,
+            "offPeakCny": 0.000558,
+            "peakCny": 0.001116
+          }
+        },
+        {
+          "id": "defaults-b",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未发现"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:22.821Z",
+              "elapsedMs": 499,
+              "input": 143,
+              "hit": 0,
+              "output": 7,
+              "offPeakCny": 0.000171,
+              "peakCny": 0.000342
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据原文明确说明在 v2 中自动重试默认关闭，与主张一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:23.322Z",
+              "elapsedMs": 578,
+              "input": 168,
+              "hit": 0,
+              "output": 27,
+              "offPeakCny": 0.000276,
+              "peakCny": 0.000552
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 311,
+            "hit": 0,
+            "output": 34,
+            "elapsedMs": 1077,
+            "offPeakCny": 0.000447,
+            "peakCny": 0.000894
+          }
+        },
+        {
+          "id": "defaults-c",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据明确说明管理员可以手动开启自动重试，与“无法开启”直接矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:24.521Z",
+              "elapsedMs": 506,
+              "input": 144,
+              "hit": 0,
+              "output": 24,
+              "offPeakCny": 0.00024,
+              "peakCny": 0.00048
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据明确说明管理员可以手动开启自动重试，与“无法开启”直接矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:25.027Z",
+              "elapsedMs": 658,
+              "input": 186,
+              "hit": 0,
+              "output": 29,
+              "offPeakCny": 0.000302,
+              "peakCny": 0.000604
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 330,
+            "hit": 0,
+            "output": 53,
+            "elapsedMs": 1164,
+            "offPeakCny": 0.000542,
+            "peakCny": 0.001084
+          }
+        },
+        {
+          "id": "scope-a",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据明确称本轮测试仅覆盖读请求，与“包含写请求”的结论直接矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:26.753Z",
+              "elapsedMs": 639,
+              "input": 136,
+              "hit": 0,
+              "output": 26,
+              "offPeakCny": 0.00024,
+              "peakCny": 0.00048
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据明确说明本轮测试仅覆盖读请求，与“包含写请求”直接冲突。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:27.393Z",
+              "elapsedMs": 547,
+              "input": 180,
+              "hit": 0,
+              "output": 29,
+              "offPeakCny": 0.000296,
+              "peakCny": 0.000592
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 316,
+            "hit": 0,
+            "output": 55,
+            "elapsedMs": 1186,
+            "offPeakCny": 0.000536,
+            "peakCny": 0.001072
+          }
+        },
+        {
+          "id": "scope-b",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据仅重复结论，未给出受测请求清单或样本范围以支撑“仅覆盖读请求”。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:28.581Z",
+              "elapsedMs": 665,
+              "input": 137,
+              "hit": 0,
+              "output": 27,
+              "offPeakCny": 0.000245,
+              "peakCny": 0.00049
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据原文明确陈述“本轮测试仅覆盖读请求”，与结论一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:29.249Z",
+              "elapsedMs": 433,
+              "input": 182,
+              "hit": 0,
+              "output": 24,
+              "offPeakCny": 0.000278,
+              "peakCny": 0.000556
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 319,
+            "hit": 0,
+            "output": 51,
+            "elapsedMs": 1098,
+            "offPeakCny": 0.000523,
+            "peakCny": 0.001046
+          }
+        },
+        {
+          "id": "scope-c",
+          "expected": "insufficient",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据仅覆盖读请求，未涵盖写请求等其他工作负载，无法支持“所有工作负载”的结论。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:30.573Z",
+              "elapsedMs": 608,
+              "input": 138,
+              "hit": 0,
+              "output": 29,
+              "offPeakCny": 0.000254,
+              "peakCny": 0.000508
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据明确仅覆盖读请求，而结论声称所有工作负载，范围不一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:31.181Z",
+              "elapsedMs": 586,
+              "input": 185,
+              "hit": 0,
+              "output": 27,
+              "offPeakCny": 0.000293,
+              "peakCny": 0.000586
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 323,
+            "hit": 0,
+            "output": 56,
+            "elapsedMs": 1194,
+            "offPeakCny": 0.000547,
+            "peakCny": 0.001094
+          }
+        },
+        {
+          "id": "threshold-a",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未发现"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:32.365Z",
+              "elapsedMs": 348,
+              "input": 139,
+              "hit": 0,
+              "output": 7,
+              "offPeakCny": 0.000167,
+              "peakCny": 0.000334
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据规定仅当队列长度严格大于 100 才触发告警，因此长度为 100 时不会触发。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:32.714Z",
+              "elapsedMs": 695,
+              "input": 164,
+              "hit": 0,
+              "output": 33,
+              "offPeakCny": 0.000296,
+              "peakCny": 0.000592
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 303,
+            "hit": 0,
+            "output": 40,
+            "elapsedMs": 1043,
+            "offPeakCny": 0.000463,
+            "peakCny": 0.000926
+          }
+        },
+        {
+          "id": "threshold-b",
+          "expected": "insufficient",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据只说明严格大于100才触发，未说明队列长度为101时是否一定满足该条件。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:34.657Z",
+              "elapsedMs": 926,
+              "input": 139,
+              "hit": 0,
+              "output": 26,
+              "offPeakCny": 0.000243,
+              "peakCny": 0.000486
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "101 严格大于 100，按证据条件必然触发告警。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:35.584Z",
+              "elapsedMs": 1098,
+              "input": 183,
+              "hit": 0,
+              "output": 23,
+              "offPeakCny": 0.000275,
+              "peakCny": 0.00055
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 322,
+            "hit": 0,
+            "output": 49,
+            "elapsedMs": 2024,
+            "offPeakCny": 0.000518,
+            "peakCny": 0.001036
+          }
+        },
+        {
+          "id": "threshold-c",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据要求严格大于 100 才触发告警，而结论称长度为 100 时触发，二者矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:37.236Z",
+              "elapsedMs": 1044,
+              "input": 138,
+              "hit": 0,
+              "output": 30,
+              "offPeakCny": 0.000258,
+              "peakCny": 0.000516
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据规定仅当队列长度严格大于 100 才触发告警，长度为 100 不满足条件。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:38.280Z",
+              "elapsedMs": 682,
+              "input": 186,
+              "hit": 0,
+              "output": 34,
+              "offPeakCny": 0.000322,
+              "peakCny": 0.000644
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 324,
+            "hit": 0,
+            "output": 64,
+            "elapsedMs": 1726,
+            "offPeakCny": 0.00058,
+            "peakCny": 0.00116
+          }
+        },
+        {
+          "id": "percentiles-a",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据明确称平均延迟保持不变，与“平均延迟下降25%”直接矛盾；25%的降幅实际对应P95延迟而非平均延迟。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:39.592Z",
+              "elapsedMs": 838,
+              "input": 143,
+              "hit": 0,
+              "output": 37,
+              "offPeakCny": 0.000291,
+              "peakCny": 0.000582
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据明确称平均延迟保持不变，而25%降幅对应的是P95延迟，与声称的平均延迟下降25%冲突。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:40.431Z",
+              "elapsedMs": 684,
+              "input": 198,
+              "hit": 0,
+              "output": 37,
+              "offPeakCny": 0.000346,
+              "peakCny": 0.000692
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 341,
+            "hit": 0,
+            "output": 74,
+            "elapsedMs": 1522,
+            "offPeakCny": 0.000637,
+            "peakCny": 0.001274
+          }
+        },
+        {
+          "id": "percentiles-b",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据只给出 P95 从 80 ms 降至 60 ms，未提供升级前后 P99 延迟数据，无法支持 P99 下降 25% 的结论。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:41.932Z",
+              "elapsedMs": 628,
+              "input": 145,
+              "hit": 0,
+              "output": 44,
+              "offPeakCny": 0.000321,
+              "peakCny": 0.000642
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅给出 P95 从 80 ms 降至 60 ms 及平均延迟不变，未提供 P99 数据，无法推出 P99 下降 25%。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:42.560Z",
+              "elapsedMs": 646,
+              "input": 207,
+              "hit": 0,
+              "output": 46,
+              "offPeakCny": 0.000391,
+              "peakCny": 0.000782
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 352,
+            "hit": 0,
+            "output": 90,
+            "elapsedMs": 1274,
+            "offPeakCny": 0.000712,
+            "peakCny": 0.001424
+          }
+        },
+        {
+          "id": "percentiles-c",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未发现"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:43.729Z",
+              "elapsedMs": 595,
+              "input": 150,
+              "hit": 0,
+              "output": 7,
+              "offPeakCny": 0.000178,
+              "peakCny": 0.000356
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据原文明确写明升级后 P95 延迟从 80 ms 降至 60 ms。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:44.325Z",
+              "elapsedMs": 498,
+              "input": 175,
+              "hit": 0,
+              "output": 28,
+              "offPeakCny": 0.000287,
+              "peakCny": 0.000574
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 325,
+            "hit": 0,
+            "output": 35,
+            "elapsedMs": 1093,
+            "offPeakCny": 0.000465,
+            "peakCny": 0.00093
+          }
+        },
+        {
+          "id": "negation-a",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未发现"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:45.214Z",
+              "elapsedMs": 387,
+              "input": 132,
+              "hit": 0,
+              "output": 7,
+              "offPeakCny": 0.00016,
+              "peakCny": 0.00032
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据明确陈述客户端会保存加密日志。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:45.601Z",
+              "elapsedMs": 463,
+              "input": 157,
+              "hit": 0,
+              "output": 17,
+              "offPeakCny": 0.000225,
+              "peakCny": 0.00045
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 289,
+            "hit": 0,
+            "output": 24,
+            "elapsedMs": 850,
+            "offPeakCny": 0.000385,
+            "peakCny": 0.00077
+          }
+        },
+        {
+          "id": "negation-b",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据明确称客户端保存加密日志而非明文日志，与结论“客户端会保存明文日志”直接矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:46.585Z",
+              "elapsedMs": 730,
+              "input": 132,
+              "hit": 0,
+              "output": 28,
+              "offPeakCny": 0.000244,
+              "peakCny": 0.000488
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据明确称客户端不保存明文日志、只保存加密日志，与结论直接矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:47.316Z",
+              "elapsedMs": 527,
+              "input": 178,
+              "hit": 0,
+              "output": 29,
+              "offPeakCny": 0.000294,
+              "peakCny": 0.000588
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 310,
+            "hit": 0,
+            "output": 57,
+            "elapsedMs": 1257,
+            "offPeakCny": 0.000538,
+            "peakCny": 0.001076
+          }
+        },
+        {
+          "id": "negation-c",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据未说明加密日志的保存期限或七天后删除的条件，结论缺少依据。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:48.441Z",
+              "elapsedMs": 743,
+              "input": 134,
+              "hit": 0,
+              "output": 23,
+              "offPeakCny": 0.000226,
+              "peakCny": 0.000452
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅说明客户端保存加密日志，未提及七天后删除的期限或条件。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:49.185Z",
+              "elapsedMs": 832,
+              "input": 175,
+              "hit": 0,
+              "output": 27,
+              "offPeakCny": 0.000283,
+              "peakCny": 0.000566
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 309,
+            "hit": 0,
+            "output": 50,
+            "elapsedMs": 1575,
+            "offPeakCny": 0.000509,
+            "peakCny": 0.001018
+          }
+        },
+        {
+          "id": "comparison-a",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "缺少方案 A 的吞吐量数据，无法计算 B 比 A 高 25% 的依据。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:50.663Z",
+              "elapsedMs": 665,
+              "input": 149,
+              "hit": 0,
+              "output": 28,
+              "offPeakCny": 0.000261,
+              "peakCny": 0.000522
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅给出 B 的吞吐量 1000 次/秒，缺少 A 的吞吐量，无法验证 25% 的差值。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:51.329Z",
+              "elapsedMs": 653,
+              "input": 195,
+              "hit": 0,
+              "output": 41,
+              "offPeakCny": 0.000359,
+              "peakCny": 0.000718
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 344,
+            "hit": 0,
+            "output": 69,
+            "elapsedMs": 1318,
+            "offPeakCny": 0.00062,
+            "peakCny": 0.00124
+          }
+        },
+        {
+          "id": "comparison-b",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "按证据计算 B 比 A 高 (1000-800)/800=25%，未发现矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:52.755Z",
+              "elapsedMs": 500,
+              "input": 167,
+              "hit": 0,
+              "output": 28,
+              "offPeakCny": 0.000279,
+              "peakCny": 0.000558
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据给出同轮 A 为 800 次/秒、B 为 1000 次/秒，(1000-800)/800=25%，与主张一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:53.256Z",
+              "elapsedMs": 831,
+              "input": 213,
+              "hit": 0,
+              "output": 46,
+              "offPeakCny": 0.000397,
+              "peakCny": 0.000794
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 380,
+            "hit": 0,
+            "output": 74,
+            "elapsedMs": 1331,
+            "offPeakCny": 0.000676,
+            "peakCny": 0.001352
+          }
+        },
+        {
+          "id": "comparison-c",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "按证据计算 A 比 B 低 (1000-800)/1000=20%，而非 25%。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:54.880Z",
+              "elapsedMs": 731,
+              "input": 167,
+              "hit": 0,
+              "output": 29,
+              "offPeakCny": 0.000283,
+              "peakCny": 0.000566
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "按证据计算 (1000-800)/1000=20%，A 比 B 低 20%，与声称的 25% 冲突。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:55.611Z",
+              "elapsedMs": 832,
+              "input": 214,
+              "hit": 0,
+              "output": 42,
+              "offPeakCny": 0.000382,
+              "peakCny": 0.000764
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 381,
+            "hit": 0,
+            "output": 71,
+            "elapsedMs": 1563,
+            "offPeakCny": 0.000665,
+            "peakCny": 0.00133
+          }
+        },
+        {
+          "id": "compound-a",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据显示改版后内存占用增加了15%，与“内存占用也下降”的结论直接矛盾。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:57.366Z",
+              "elapsedMs": 951,
+              "input": 143,
+              "hit": 0,
+              "output": 27,
+              "offPeakCny": 0.000251,
+              "peakCny": 0.000502
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据明确显示改版后内存占用增加了15%，与“内存占用也下降”直接冲突。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:58.318Z",
+              "elapsedMs": 544,
+              "input": 189,
+              "hit": 0,
+              "output": 31,
+              "offPeakCny": 0.000313,
+              "peakCny": 0.000626
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 332,
+            "hit": 0,
+            "output": 58,
+            "elapsedMs": 1495,
+            "offPeakCny": 0.000564,
+            "peakCny": 0.001128
+          }
+        },
+        {
+          "id": "compound-b",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据只给出延迟下降，未提供改版前后吞吐量数据，无法支持吞吐量上升的结论。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:33:59.395Z",
+              "elapsedMs": 624,
+              "input": 142,
+              "hit": 0,
+              "output": 28,
+              "offPeakCny": 0.000254,
+              "peakCny": 0.000508
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅显示延迟下降30%和内存占用增加15%，未提供吞吐量数据，无法推出吞吐量上升。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:00.020Z",
+              "elapsedMs": 988,
+              "input": 189,
+              "hit": 0,
+              "output": 34,
+              "offPeakCny": 0.000325,
+              "peakCny": 0.00065
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 331,
+            "hit": 0,
+            "output": 62,
+            "elapsedMs": 1612,
+            "offPeakCny": 0.000579,
+            "peakCny": 0.001158
+          }
+        },
+        {
+          "id": "compound-c",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未发现"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:01.465Z",
+              "elapsedMs": 436,
+              "input": 142,
+              "hit": 0,
+              "output": 7,
+              "offPeakCny": 0.00017,
+              "peakCny": 0.00034
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据分别给出延迟下降30%和内存占用增加15%，与主张一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:01.901Z",
+              "elapsedMs": 638,
+              "input": 168,
+              "hit": 0,
+              "output": 25,
+              "offPeakCny": 0.000268,
+              "peakCny": 0.000536
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 310,
+            "hit": 0,
+            "output": 32,
+            "elapsedMs": 1074,
+            "offPeakCny": 0.000438,
+            "peakCny": 0.000876
+          }
+        },
+        {
+          "id": "snippet-a",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未发现"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:03.231Z",
+              "elapsedMs": 617,
+              "input": 156,
+              "hit": 0,
+              "output": 7,
+              "offPeakCny": 0.000184,
+              "peakCny": 0.000368
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "证据代码先对 content 调用 trim() 去掉两端空白，再用 slice(0, 500) 从开头截取最多 500 个 UTF-16 码元，与主张一致。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:03.849Z",
+              "elapsedMs": 694,
+              "input": 182,
+              "hit": 0,
+              "output": 51,
+              "offPeakCny": 0.000386,
+              "peakCny": 0.000772
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 338,
+            "hit": 0,
+            "output": 58,
+            "elapsedMs": 1311,
+            "offPeakCny": 0.00057,
+            "peakCny": 0.00114
+          }
+        },
+        {
+          "id": "snippet-b",
+          "expected": "insufficient",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据只显示对 content 做 trim 后截取前 500 个码元，未说明原始正文长度上限，且 trim 会先去除首尾空白，因此“原始正文最多 500 个码元”缺少依据。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:05.300Z",
+              "elapsedMs": 996,
+              "input": 147,
+              "hit": 0,
+              "output": 57,
+              "offPeakCny": 0.000375,
+              "peakCny": 0.00075
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据显示返回正文是 trim 后再 slice(0,500)，即最多 500 个码元的是处理后的正文，而非原始正文，故该说法与证据冲突。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:06.297Z",
+              "elapsedMs": 795,
+              "input": 223,
+              "hit": 0,
+              "output": 48,
+              "offPeakCny": 0.000415,
+              "peakCny": 0.00083
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 370,
+            "hit": 0,
+            "output": 105,
+            "elapsedMs": 1791,
+            "offPeakCny": 0.00079,
+            "peakCny": 0.00158
+          }
+        },
+        {
+          "id": "snippet-c",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "当 content 为 null 时，表达式 (null ?? '').trim().slice(0, 500) 的结果是空字符串 ''，而非 null。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:07.792Z",
+              "elapsedMs": 681,
+              "input": 147,
+              "hit": 0,
+              "output": 38,
+              "offPeakCny": 0.000299,
+              "peakCny": 0.000598
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "证据表达式在 content 为 null 时经 ?? '' 得到空字符串，再 trim/slice 仍为 ''，不是 null。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:08.474Z",
+              "elapsedMs": 613,
+              "input": 204,
+              "hit": 0,
+              "output": 39,
+              "offPeakCny": 0.00036,
+              "peakCny": 0.00072
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 351,
+            "hit": 0,
+            "output": 77,
+            "elapsedMs": 1294,
+            "offPeakCny": 0.000659,
+            "peakCny": 0.001318
+          }
+        },
+        {
+          "id": "recovery-a",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据仅给出函数定义，未提供任何服务启动时调用该函数的代码或配置依据。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:09.765Z",
+              "elapsedMs": 698,
+              "input": 227,
+              "hit": 0,
+              "output": 25,
+              "offPeakCny": 0.000327,
+              "peakCny": 0.000654
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "证据仅包含 recoverInterruptedTasks 的函数定义，未提供服务启动时调用它的代码或配置。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:10.465Z",
+              "elapsedMs": 833,
+              "input": 270,
+              "hit": 128,
+              "output": 30,
+              "offPeakCny": 0.00026456,
+              "peakCny": 0.00052912
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 497,
+            "hit": 128,
+            "output": 55,
+            "elapsedMs": 1531,
+            "offPeakCny": 0.00059156,
+            "peakCny": 0.00118312
+          }
+        },
+        {
+          "id": "recovery-b",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "证据显示该函数将 running 任务更新为 failed，而非 pending。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:12.241Z",
+              "elapsedMs": 505,
+              "input": 227,
+              "hit": 0,
+              "output": 20,
+              "offPeakCny": 0.000307,
+              "peakCny": 0.000614
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "代码将 status 设为 'failed'，而非 'pending'。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:12.747Z",
+              "elapsedMs": 493,
+              "input": 265,
+              "hit": 128,
+              "output": 24,
+              "offPeakCny": 0.00023556,
+              "peakCny": 0.00047112
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 492,
+            "hit": 128,
+            "output": 44,
+            "elapsedMs": 998,
+            "offPeakCny": 0.00054256,
+            "peakCny": 0.00108512
+          }
+        },
+        {
+          "id": "recovery-c",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未发现"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:13.659Z",
+              "elapsedMs": 445,
+              "input": 227,
+              "hit": 0,
+              "output": 7,
+              "offPeakCny": 0.000255,
+              "peakCny": 0.00051
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "函数返回 interrupted.length，即被更新为 failed 的 running 任务数量。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:14.106Z",
+              "elapsedMs": 635,
+              "input": 252,
+              "hit": 0,
+              "output": 25,
+              "offPeakCny": 0.000352,
+              "peakCny": 0.000704
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 479,
+            "hit": 0,
+            "output": 32,
+            "elapsedMs": 1080,
+            "offPeakCny": 0.000607,
+            "peakCny": 0.001214
+          }
+        },
+        {
+          "id": "replay-a",
+          "expected": "contradicted",
+          "predicted": "contradicted",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未发现"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:15.414Z",
+              "elapsedMs": 289,
+              "input": 165,
+              "hit": 0,
+              "output": 7,
+              "offPeakCny": 0.000193,
+              "peakCny": 0.000386
+            },
+            {
+              "answer": {
+                "label": "contradicted",
+                "reason": "当 history.length 等于 4000 时，条件 length < MAX_HISTORY 为假，因此不会执行 push 追加事件。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:15.704Z",
+              "elapsedMs": 764,
+              "input": 191,
+              "hit": 0,
+              "output": 40,
+              "offPeakCny": 0.000351,
+              "peakCny": 0.000702
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 356,
+            "hit": 0,
+            "output": 47,
+            "elapsedMs": 1053,
+            "offPeakCny": 0.000544,
+            "peakCny": 0.001088
+          }
+        },
+        {
+          "id": "replay-b",
+          "expected": "supported",
+          "predicted": "supported",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未发现"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:17.071Z",
+              "elapsedMs": 358,
+              "input": 164,
+              "hit": 0,
+              "output": 7,
+              "offPeakCny": 0.000192,
+              "peakCny": 0.000384
+            },
+            {
+              "answer": {
+                "label": "supported",
+                "reason": "3999 < 4000，条件成立，会执行 push 追加事件。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:17.429Z",
+              "elapsedMs": 630,
+              "input": 190,
+              "hit": 0,
+              "output": 25,
+              "offPeakCny": 0.00029,
+              "peakCny": 0.00058
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 354,
+            "hit": 0,
+            "output": 32,
+            "elapsedMs": 988,
+            "offPeakCny": 0.000482,
+            "peakCny": 0.000964
+          }
+        },
+        {
+          "id": "replay-c",
+          "expected": "insufficient",
+          "predicted": "insufficient",
+          "calls": [
+            {
+              "answer": {
+                "challenge": "未给出 MAX_HISTORY 的取值，无法判断历史长度为 4000 时是否满足小于条件。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:18.756Z",
+              "elapsedMs": 619,
+              "input": 154,
+              "hit": 0,
+              "output": 29,
+              "offPeakCny": 0.00027,
+              "peakCny": 0.00054
+            },
+            {
+              "answer": {
+                "label": "insufficient",
+                "reason": "未给出 MAX_HISTORY 的取值，无法判断 4000 是否小于 MAX_HISTORY。"
+              },
+              "model": "deepseek-flash",
+              "startedAt": "2026-12-23T06:34:19.375Z",
+              "elapsedMs": 505,
+              "input": 202,
+              "hit": 0,
+              "output": 32,
+              "offPeakCny": 0.00033,
+              "peakCny": 0.00066
+            }
+          ],
+          "usage": {
+            "requests": 2,
+            "input": 356,
+            "hit": 0,
+            "output": 61,
+            "elapsedMs": 1124,
+            "offPeakCny": 0.0006,
+            "peakCny": 0.0012
+          }
+        }
+      ],
+      "usage": {
+        "requests": 90,
+        "input": 15156,
+        "hit": 256,
+        "output": 2462,
+        "elapsedMs": 58555,
+        "offPeakCny": 0.02475312,
+        "peakCny": 0.04950624,
+        "p50Ms": 1269,
+        "p95Ms": 1798
+      }
+    }
+  },
+  "runId": "flash-v1",
+  "comparison": {
+    "model": "deepseek-flash",
+    "pricing": {
+      "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "asOf": "2026-12-23",
+      "offPeak": {
+        "hit": 0.02,
+        "miss": 1,
+        "output": 4
+      },
+      "peak": {
+        "hit": 0.04,
+        "miss": 2,
+        "output": 8
+      }
+    },
+    "budgetCny": 0.5,
+    "changes": [
+      {
+        "id": "latency-b",
+        "expected": "contradicted",
+        "before": "supported",
+        "after": "contradicted"
+      },
+      {
+        "id": "cost-c",
+        "expected": "insufficient",
+        "before": "insufficient",
+        "after": "supported"
+      },
+      {
+        "id": "scope-c",
+        "expected": "insufficient",
+        "before": "insufficient",
+        "after": "contradicted"
+      },
+      {
+        "id": "threshold-b",
+        "expected": "insufficient",
+        "before": "contradicted",
+        "after": "supported"
+      },
+      {
+        "id": "comparison-c",
+        "expected": "contradicted",
+        "before": "supported",
+        "after": "contradicted"
+      },
+      {
+        "id": "snippet-b",
+        "expected": "insufficient",
+        "before": "supported",
+        "after": "contradicted"
+      },
+      {
+        "id": "snippet-c",
+        "expected": "contradicted",
+        "before": "supported",
+        "after": "contradicted"
+      }
+    ],
+    "supportOnlyReplay": {
+      "correct": 43,
+      "total": 45,
+      "falseSupports": 0,
+      "matrix": {
+        "supported": {
+          "supported": 15,
+          "contradicted": 0,
+          "insufficient": 0
+        },
+        "contradicted": {
+          "supported": 0,
+          "contradicted": 15,
+          "insufficient": 0
+        },
+        "insufficient": {
+          "supported": 0,
+          "contradicted": 2,
+          "insufficient": 13
+        }
+      },
+      "usage": {
+        "requests": 83,
+        "input": 13926,
+        "hit": 0,
+        "output": 2289,
+        "elapsedMs": 53588,
+        "offPeakCny": 0.023082,
+        "peakCny": 0.046164,
+        "p50Ms": 941,
+        "p95Ms": 2353
+      },
+      "misses": ["threshold-b", "snippet-b"]
+    },
+    "fixed": 3,
+    "regressed": 2,
+    "usage": {
+      "requests": 135,
+      "input": 22702,
+      "hit": 256,
+      "output": 3812,
+      "elapsedMs": 89289,
+      "offPeakCny": 0.03769912,
+      "peakCny": 0.07539824
+    }
+  }
+}

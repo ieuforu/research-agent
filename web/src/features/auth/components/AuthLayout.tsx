@@ -25,9 +25,11 @@ export function AuthLayout() {
 
         <Outlet />
 
-        <p className="mt-10 text-center text-[12px] text-muted-foreground/50">
-          DeepSeek 生成 · 来源可核验
-        </p>
+        <div className="mt-9 text-center">
+          <Link to="/evaluation" className="text-sm text-muted-foreground hover:text-foreground">
+            查看证据评测实验室 →
+          </Link>
+        </div>
       </div>
     </div>
   )

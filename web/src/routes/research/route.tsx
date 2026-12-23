@@ -37,7 +37,14 @@ function ResearchLayout() {
         </Link>
 
         <div className="flex items-center gap-3">
-          {me && <span className="text-[11px] text-muted-foreground/60">{me.email}</span>}
+          <Link to="/evaluation" className="text-xs text-muted-foreground hover:text-foreground">
+            评测实验室
+          </Link>
+          {me && (
+            <span className="hidden sm:inline text-[11px] text-muted-foreground/60">
+              {me.email}
+            </span>
+          )}
           <button
             type="button"
             onClick={() => {

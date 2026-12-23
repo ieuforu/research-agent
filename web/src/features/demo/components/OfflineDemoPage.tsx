@@ -209,13 +209,20 @@ export function OfflineDemoPage({
           </span>
         </div>
 
+        <a
+          className="ml-auto mr-3 text-xs text-muted-foreground hover:text-foreground"
+          href="/evaluation"
+        >
+          评测实验室
+        </a>
         <button
           type="button"
           onClick={onExit}
           className="flex items-center gap-1.5 rounded-md px-2 py-1 text-[12px] font-medium text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          Back to sign in
+          <span className="hidden sm:inline">Back to sign in</span>
+          <span className="sm:hidden">返回</span>
         </button>
       </header>
 
